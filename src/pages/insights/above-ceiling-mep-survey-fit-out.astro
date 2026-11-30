@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import YouTubeLite from "../../components/YouTubeLite.astro";
 
 const schema = JSON.stringify({
   "@context": "https://schema.org",
@@ -9,7 +10,17 @@ const schema = JSON.stringify({
   "publisher": { "@type": "Organization", "name": "Alturascope", "url": "https://alturascope.com/" },
   "datePublished": "2026-02-19",
   "description": "Hidden ductwork, undocumented pipework, and uncharted electrical runs above ceiling are responsible for some of the most expensive surprises in commercial fit-out. Here's how to find out what's there before work starts.",
-  "mainEntityOfPage": "https://alturascope.com/insights/above-ceiling-mep-survey-fit-out/"
+  "mainEntityOfPage": "https://alturascope.com/insights/above-ceiling-mep-survey-fit-out/",
+  "video": {
+    "@type": "VideoObject",
+    "name": "Above Ceiling Inspection: What's Hiding Above 4 Commercial Ceilings",
+    "description": "A look above the ceilings of four commercial spaces with a 360 camera, and what each one means for the next tenant.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Mhry0gFrhIo/hqdefault.jpg",
+    "uploadDate": "2026-11-30",
+    "duration": "PT6M20S",
+    "contentUrl": "https://www.youtube.com/watch?v=Mhry0gFrhIo",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/Mhry0gFrhIo"
+  }
 });
 
 const breadcrumbSchema = JSON.stringify({
@@ -150,6 +161,10 @@ const faqSchema = JSON.stringify({
         <p class="mt-8 text-midgrey leading-body text-[1.05rem]">
           The result is a documented record of what's actually in the plenum space, cross-referenced against drawings where they exist, delivered before a design decision is made.
         </p>
+
+        <div class="mt-10">
+          <YouTubeLite id="Mhry0gFrhIo" title="Above Ceiling Inspection: What's Hiding Above 4 Commercial Ceilings" caption={'What this looks like on real sites: four ceilings, four very different voids. From our <a href="/before-you-sign/" class="text-navy font-medium">Before You Sign</a> series.'} />
+        </div>
 
         <!-- What This Prevents -->
         <h2 class="text-[1.6rem] font-light text-navy mt-16 mb-6">What This Prevents</h2>
