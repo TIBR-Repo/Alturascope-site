@@ -1,0 +1,194 @@
+---
+/**
+ * Before You Sign - video series hub (Nov 2026).
+ * Episode 1 = an anonymised vacant former restaurant (facts from the survey
+ * record; no city, address, tenant or landlord is named anywhere on purpose).
+ * The YouTube descriptions link here and to the checklist PDF.
+ */
+import Layout from "../../layouts/Layout.astro";
+import YouTubeLite from "../../components/YouTubeLite.astro";
+import { heroSrcset } from "../../lib/srcset";
+
+const url = "https://alturascope.com/before-you-sign/";
+const pdf = "/before-you-sign/before-you-sign-checklist.pdf";
+const hero = "/Images/insights/bys-hood-no-filters.webp";
+
+const episode = {
+  id: "kQM8MBMfW4M",
+  title: "Former Restaurant Space for Lease: What You Actually Inherit",
+  description:
+    "A narrated walk-through of a vacant former fast-casual restaurant: the electrical service, kitchen exhaust, hot water, grease interceptor, heating and cooling, structure and restrooms, ending with a 9-point checklist for second-generation restaurant space.",
+  duration: "PT8M35S",
+};
+
+const shorts = [
+  { id: "iDvd9myJXF4", title: "This restaurant kitchen has no hot water. Here's how we knew.", href: "/insights/what-a-vacant-restaurant-leaves-behind/" },
+  { id: "tCqfQPzdR5Q", title: "The panel says 400 amps. The service doesn't.", href: "/insights/restaurant-electrical-service-panel-vs-meter/" },
+  { id: "NlstzVXWHS0", title: "A column inside the walk-in cooler", href: "/insights/column-in-the-walk-in-what-floor-plans-miss/" },
+  { id: "1e-bawWqlLo", title: "Spot the problem with this kitchen hood", href: "/insights/what-a-vacant-restaurant-leaves-behind/" },
+  { id: "v71ngB3kYYg", title: "3 things to check in a former restaurant", href: "/insights/what-a-vacant-restaurant-leaves-behind/" },
+];
+
+const checks: [string, string][] = [
+  ["Electrical service, not just the panel", "Check the meter type and ask the utility for twelve months of demand history. A 400 A panel can sit on a 200 A service."],
+  ["Find the hot water", "If the water heater is gone, find where it was and how it vented. Gas, circuits and a flue route left in place make it cheap to restore."],
+  ["The kitchen hood", "Read the suppression tag, check the grease filters, and decide early whether the hood stays. The duct routes decide what removal leaves behind."],
+  ["The grease interceptor", "Get its size, who shares it and who pays to pump it, in writing."],
+  ["Every HVAC data plate", "Count the units and read each plate for the year and the refrigerant. R-22 equipment is a replacement, whatever its condition."],
+  ["How water is metered", "A house meter with no sub-meter means you pay through the service charge. Check how the lease splits it."],
+  ["Structure you must design around", "Look above the ceiling and inside the walk-in. Columns, shallow voids and offices overhead all limit the layout."],
+  ["The slab", "Cracking and staining matter if you plan to expose and polish the concrete. Find out whether it is shrinkage or movement."],
+  ["Restrooms and doors", "Check basin pipe protection, grab bars, mirrors, closers and door clear widths, and that every door opens from inside without a key."],
+];
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": url,
+  "url": url,
+  "name": "Before You Sign",
+  "description": "Narrated walk-throughs of vacant commercial spaces and the checks to make before signing a lease.",
+  "publisher": { "@id": "https://alturascope.com/#organization" },
+  "hasPart": [
+    {
+      "@type": "VideoObject",
+      "name": episode.title,
+      "description": episode.description,
+      "thumbnailUrl": `https://i.ytimg.com/vi/${episode.id}/hqdefault.jpg`,
+      "uploadDate": "2026-11-23",
+      "duration": episode.duration,
+      "contentUrl": `https://www.youtube.com/watch?v=${episode.id}`,
+      "embedUrl": `https://www.youtube-nocookie.com/embed/${episode.id}`,
+    },
+    ...shorts.map((s) => ({
+      "@type": "VideoObject",
+      "name": s.title,
+      "description": `${s.title.replace(/[.!?]?$/, ".")} A short from the Before You Sign series.`,
+      "thumbnailUrl": `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`,
+      "uploadDate": "2026-11-23",
+      "contentUrl": `https://www.youtube.com/shorts/${s.id}`,
+      "embedUrl": `https://www.youtube-nocookie.com/embed/${s.id}`,
+    })),
+    {
+      "@type": "HowTo",
+      "name": "9 checks before you lease a second-generation restaurant space",
+      "step": checks.map(([name, text], i) => ({ "@type": "HowToStep", "position": i + 1, "name": name, "text": text })),
+    },
+  ],
+});
+
+const breadcrumbSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alturascope.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Before You Sign", "item": url },
+  ],
+});
+---
+<Layout
+  title="Before You Sign: Restaurant Lease Checklist and Video"
+  description="Leasing a former restaurant? Watch what the next tenant really inherits, then use our free 9-point checklist before you sign. From a real site survey."
+  canonical={url}
+  ogImage={`https://alturascope.com${hero}`}
+  schema={schema}
+  breadcrumbSchema={breadcrumbSchema}
+  fullWidth={true}
+>
+  <div data-hero-page>
+
+    <section class="relative h-[45vh] max-h-[430px] min-h-[290px] flex items-center justify-center">
+      <div class="absolute inset-0 bg-navy">
+        <img src={hero} srcset={heroSrcset(hero)} sizes="100vw" alt="The underside of an inherited restaurant kitchen hood with its grease filters missing" class="w-full h-full object-cover opacity-30" loading="eager" fetchpriority="high" decoding="async" />
+        <div class="absolute inset-0 bg-[rgba(11,31,58,0.80)]"></div>
+      </div>
+      <div class="relative z-10 text-center px-6 max-w-[820px] mx-auto">
+        <p class="label text-gold mb-4">Video series &middot; Pre-lease</p>
+        <h1 class="text-[1.9rem] md:text-[2.8rem] font-light text-offwhite leading-tight">Before You Sign</h1>
+        <p class="mt-5 text-offwhite/70 leading-body max-w-[640px] mx-auto">
+          Walk-throughs of real vacant commercial spaces, showing what the next tenant actually inherits. Every finding comes from an Alturascope site survey.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white section-padding">
+      <div class="max-w-[900px] mx-auto px-6">
+        <p class="label text-gold mb-4">Episode 1</p>
+        <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">A former restaurant that looks ready to open.</h2>
+        <div class="mt-6 space-y-4 text-midgrey leading-body">
+          <p>
+            About two thousand square feet, empty and available, with the kitchen, counters and restrooms still in. That is exactly why second-generation restaurant space is tempting, and exactly why it catches people out. In eight and a half minutes we walk through the electrical service, the kitchen exhaust, the hot water, the grease interceptor, the heating and cooling, the structure and the restrooms.
+          </p>
+        </div>
+        <div class="mt-10">
+          <YouTubeLite id={episode.id} poster="/Images/insights/bys-hood-no-filters-1024w.webp" title={episode.title} caption="The location is not identified. Findings come from one survey visit and the landlord's records." />
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist" class="bg-offwhite section-padding">
+      <div class="max-w-[900px] mx-auto px-6">
+        <p class="label text-gold mb-4">The checklist</p>
+        <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">9 checks before you lease a second-generation restaurant space.</h2>
+        <p class="mt-6 text-midgrey leading-body">A space that looks ready to open can still hide the costs that decide the deal. Ask these before you sign.</p>
+        <ol class="mt-10 space-y-6">
+          {checks.map(([h, t], i) => (
+            <li class="flex gap-5">
+              <span class="flex-none w-9 h-9 rounded-full border border-gold text-navy font-medium flex items-center justify-center">{i + 1}</span>
+              <div>
+                <h3 class="text-navy font-medium text-[1.1rem]">{h}</h3>
+                <p class="mt-1 text-midgrey leading-body">{t}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href={pdf} class="btn-primary" download>Download the checklist (PDF)</a>
+          <a href="/contact/" class="btn-secondary">Book a pre-lease survey</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white section-padding">
+      <div class="max-w-[1100px] mx-auto px-6">
+        <p class="label text-gold mb-4">Shorts</p>
+        <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">One finding, under a minute.</h2>
+        <div class="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          {shorts.map((s) => (
+            <div>
+              <YouTubeLite id={s.id} title={s.title} vertical={true} />
+              <p class="mt-3 text-[0.9rem] text-navy font-medium leading-snug">{s.title}</p>
+              <a href={s.href} class="mt-1 inline-block text-[0.85rem] text-midgrey hover:text-navy transition-colors">Read the write-up &rarr;</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-offwhite section-padding">
+      <div class="max-w-[900px] mx-auto px-6">
+        <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">The detail behind the video.</h2>
+        <ul class="mt-8 space-y-3">
+          <li><a href="/insights/restaurant-electrical-service-panel-vs-meter/" class="text-navy font-medium hover:opacity-80 transition-opacity">The panel says 400 amps. How big is the electrical service really? &rarr;</a></li>
+          <li><a href="/insights/what-a-vacant-restaurant-leaves-behind/" class="text-navy font-medium hover:opacity-80 transition-opacity">What a vacant restaurant leaves behind: hood, hot water, HVAC and walk-in &rarr;</a></li>
+          <li><a href="/insights/column-in-the-walk-in-what-floor-plans-miss/" class="text-navy font-medium hover:opacity-80 transition-opacity">A column in the walk-in, and other things to design around &rarr;</a></li>
+          <li><a href="/insights/second-generation-space-what-to-verify-before-you-sign/" class="text-navy font-medium hover:opacity-80 transition-opacity">Second-generation space: what to verify before you sign &rarr;</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-navy section-padding">
+      <div class="max-w-[700px] mx-auto px-6 text-center">
+        <h2 class="text-[1.8rem] md:text-[2rem] font-light text-offwhite">About to sign on a space?</h2>
+        <p class="mt-4 text-offwhite/70 leading-body">
+          One site visit, and a written report on what you would be inheriting: the service, the plant, the structure and the equipment, with photographs and a navigable record of the space.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a href="/contact/" class="btn-primary">Book a pre-lease survey</a>
+          <a href="/services/qsr-restaurant-survey/" class="btn-secondary-light">Restaurant surveys</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</Layout>

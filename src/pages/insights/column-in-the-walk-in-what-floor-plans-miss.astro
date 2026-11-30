@@ -1,0 +1,110 @@
+---
+import InsightArticle from "../../components/InsightArticle.astro";
+
+const blocks = [
+  {
+    p: [
+      "On a demolition drawing, a walk-in cooler is a plain rectangle marked for removal. In the vacant former restaurant we surveyed for this series, the walk-in measured about 7 ft 4 in by 11 ft 5 in and 7 ft high. Inside it, a structural column about six inches square ran from the floor up through the roof of the box.",
+      "The column carries the building above, so it isn't moving. On a demolition drawing the walk-in is just a rectangle, so a column like this is easy to miss until the box comes out and the new layout has a post in the middle of it. That is the kind of item that turns into a redesign, a change order and a delayed opening. Here it was confirmed on site, and anyone who opened the door could see it in the corner.",
+      "Drawings show the shape of a space. They're easy to read past the things you'll have to design around. Here's what to look for on site.",
+    ],
+    figure: {
+      src: "/Images/insights/bys-walkin-column.webp",
+      alt: "A structural column running through the inside of a restaurant walk-in cooler",
+      caption: "The column inside the walk-in. It holds up the building above, so the layout has to work around it.",
+    },
+    video: {
+      id: "NlstzVXWHS0",
+      title: "A column inside the walk-in cooler",
+      vertical: true,
+    },
+  },
+  {
+    h2: "Look inside every box",
+    p: [
+      "Walk-ins, closets, chases and boxed-in corners hide structure and services. On a vacant unit they're often locked or full of left-behind stock, which is exactly why they get skipped. Open each one, photograph the corners and the ceiling, and measure it.",
+    ],
+  },
+  {
+    h2: "Look above the ceiling, especially where the building changes",
+    p: [
+      "The same unit was the ground floor of a two-storey building. At the front, occupied offices sat directly overhead on a heavy timber frame. At the back, it was single-storey with the roof right above.",
+      "That line decides where new rooftop equipment can go, where ducts can run and how much room there is above the ceiling. The dining room had just under ten feet to the ceiling tiles, but above the tiles at the rear the survey camera found a shallow void: a plywood roof deck on timber joists sitting close above the grid. If a brand likes a high, exposed ceiling, there may not be a deep service zone to hide things in.",
+    ],
+    points: [
+      ["Occupied space overhead", "limits new penetrations, grease duct routes and noisy plant. It also brings the neighbours into your construction schedule."],
+      ["Single-storey roof", "is where new rooftop units and exhaust can go, subject to structure and the landlord's roof terms."],
+      ["The real ceiling void", "measure deck to grid, not just floor to tile."],
+    ],
+  },
+  {
+    h2: "Look at the slab before promising polished concrete",
+    p: [
+      "Out front, the polished concrete floor was cracked and stained in several places. If the design calls for exposed, polished concrete, have someone assess whether those cracks are shrinkage or movement before committing to the finish. Shrinkage cracks can often be worked into the look. Movement cracks are a different conversation.",
+      "Where old signage had come off the walls, it had torn the paper face of the drywall, so any wall being kept needed patching too. It's small, but it belongs in the budget.",
+    ],
+    figure: {
+      src: "/Images/insights/bys-cracked-slab.webp",
+      alt: "Cracked and stained polished concrete floor in a vacant restaurant dining room",
+      caption: "Cracking and staining in the dining-room slab. Find out whether it's shrinkage or movement before the design depends on it.",
+    },
+  },
+  {
+    h2: "Walk the restrooms and doors with the code in hand",
+    p: [
+      "The two single-occupancy restrooms had grab bars, wall-hung basins and modern fittings, so at first glance they looked finished. Looking closer: the pipes under both basins were unprotected, the grab bars were laid out differently in each room and needed checking against the accessibility code, the mirrors were fixed, the door closers were missing, and one door had no way to unlock it from the inside.",
+      "The front door leaf was just under 2 ft 11 in, which gives roughly 32 inches clear: at or just under the minimum. None of that is expensive, but it isn't free, and it should be in the number from day one, not discovered at inspection.",
+    ],
+    figure: {
+      src: "/Images/insights/bys-basin-pipes.webp",
+      alt: "Unprotected supply and drain pipes under a restroom basin",
+      caption: "Unprotected pipes under a wall-hung basin: a small accessibility item that's easy to miss on a walk-through.",
+    },
+  },
+  {
+    h2: "What a measured record adds",
+    p: [
+      "Every item above was found on one visit and recorded with photographs and 360&deg; footage, with the key dimensions measured: the walk-in, the column, the ceiling height and the front door. That record is what lets a designer see what the plain rectangle on a drawing really contains.",
+      "The full walk-through of this space is <a href=\"/before-you-sign/\" class=\"text-navy font-medium hover:opacity-80 transition-opacity\">Before You Sign, episode 1</a>, with a free 9-point checklist.",
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: "What is easy to miss on a restaurant floor plan?",
+    a: "Structure inside enclosures such as walk-in coolers and closets, the real ceiling void, where occupied floors sit overhead, slab condition, and accessibility details such as door clear widths and restroom fittings. Demolition drawings often show a walk-in as a plain rectangle. These are confirmed by looking inside every enclosure and above the ceiling on a site visit.",
+  },
+  {
+    q: "Can a column inside a walk-in cooler be removed?",
+    a: "Only with structural engineering and usually at significant cost, because it typically carries the floor or roof above. In most fit-outs it is designed around, which is why it needs to be found and measured before the layout is drawn.",
+  },
+  {
+    q: "Can cracked concrete be polished?",
+    a: "Often, if the cracks are shrinkage cracks, which can be filled or left as part of the finish. Cracks caused by movement need assessing first. Have the slab looked at before committing to an exposed, polished concrete design.",
+  },
+  {
+    q: "What is the minimum door clear width for accessibility in the US?",
+    a: "The ADA Standards generally require 32 inches of clear opening width, measured with the door open 90 degrees. A 36-inch door is normally used to achieve it. A leaf just under 35 inches, like the one in this space, is marginal and should be measured.",
+  },
+];
+---
+<InsightArticle
+  title="A Column in the Walk-In: What to Check in a Vacant Restaurant"
+  description="A structural column through a walk-in cooler, a shallow ceiling void and a cracked slab: the things to check on site in a vacant restaurant before you sign."
+  slug="column-in-the-walk-in-what-floor-plans-miss"
+  h1="A Column in the Walk-In, and Other Things to Design Around"
+  datePublished="2026-11-30"
+  heroImage="/Images/insights/bys-cracked-slab.webp"
+  heroAlt="The dining room floor of a vacant former restaurant"
+  eyebrow="Insights &middot; Before You Sign"
+  blocks={blocks}
+  faqs={faqs}
+  estimatingLead="Structure, slab and accessibility items are cheap to price early and expensive to discover late."
+  internalLinks={[
+    { text: "Before You Sign: the video and checklist", href: "/before-you-sign/" },
+    { text: "Restaurant & QSR conditions surveys", href: "/services/qsr-restaurant-survey/" },
+    { text: "Above-ceiling MEP surveys", href: "/insights/above-ceiling-mep-survey-fit-out/" },
+    { text: "What a vacant restaurant leaves behind", href: "/insights/what-a-vacant-restaurant-leaves-behind/" },
+  ]}
+/>

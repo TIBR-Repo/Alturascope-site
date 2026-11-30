@@ -306,5 +306,68 @@
       1024
     ],
     "width": 1600
+  },
+  "/Images/insights/bys-hood-no-filters.webp": {
+    "variants": [
+      640,
+      1024
+    ],
+    "width": 1600
+  },
+  "/Images/insights/bys-panel-label.webp": {
+    "variants": [
+      640,
+      1024
+    ],
+    "width": 1600
+  },
+  "/Images/insights/bys-panel-b101.webp": {
+    "variants": [
+      640,
+      1024
+    ],
+    "width": 1600
+  },
+  "/Images/insights/bys-cut-flue.webp": {
+    "variants": [
+      640,
+      1024
+    ],
+    "width": 1453
+  },
+  "/Images/insights/bys-prep-sink.webp": {
+    "variants": [
+      640,
+      1024
+    ],
+    "width": 1600
+  },
+  "/Images/insights/bys-walkin-refrigeration.webp": {
+    "variants": [
+      640,
+      1024
+    ],
+    "width": 1600
+  },
+  "/Images/insights/bys-walkin-column.webp": {
+    "variants": [
+      640,
+      1024
+    ],
+    "width": 1287
+  },
+  "/Images/insights/bys-cracked-slab.webp": {
+    "variants": [
+      640,
+      1024
+    ],
+    "width": 1600
+  },
+  "/Images/insights/bys-basin-pipes.webp": {
+    "variants": [
+      640,
+      1024
+    ],
+    "width": 1600
   }
 }

@@ -29,6 +29,11 @@ const faqSchema = JSON.stringify({
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Are you a contractor for multi-location rollouts?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. We survey and document the sites; general contractors and fit-out firms build them. For a multi-location rollout, the most useful thing you can give the contractors bidding is the same measured, photographed record of every site, so their prices can be compared like for like and are not padded for unknowns. We also work as the documentation sub-vendor for design-build firms and contractors running programmes for their own clients." }
+    },
+    {
+      "@type": "Question",
       "name": "How do you maintain consistency across multiple sites?",
       "acceptedAnswer": { "@type": "Answer", "text": "Consistency is built into our process. During the initial programme brief, we establish the deliverable standard — capture scope, labeling conventions, report structure, and ScopeWalk configuration — and apply it identically to every subsequent site visit. Every site produces the same deliverable architecture in the same format through the same portal. Your team learns it once and uses it across the entire programme without translating between different survey formats." }
     },
@@ -134,8 +139,45 @@ const faqSchema = JSON.stringify({
       </div>
     </section>
 
-    <!-- Who this is for -->
+    <!-- Same brand, different buildings (added Nov 2026: real findings from a mall programme) -->
     <section class="bg-white section-padding">
+      <div class="max-w-[900px] mx-auto px-6">
+        <p class="label text-gold mb-4">From a Real Programme</p>
+        <h2 class="text-[2rem] font-light text-navy leading-tight">
+          Same brand standard. Completely different buildings.
+        </h2>
+        <div class="mt-6 space-y-4 text-midgrey leading-body">
+          <p>
+            Over one summer we surveyed a run of mall units for the same operator, to the same brand standard and the same brief: a modernised 1950s Midwest centre, a coastal South Florida mall and a Southern California regional mall. On paper, copies of one prototype. On site, different projects.
+          </p>
+        </div>
+        <dl class="mt-8 space-y-5">
+          <div class="border-l-2 border-gold pl-5">
+            <dt class="text-navy font-medium">Grease: solved, impossible, or a choice</dt>
+            <dd class="mt-1 text-midgrey leading-body">One unit already had an interceptor in the service yard. One had none and no basement or crawl space to route through. One had three possible routes, each with a different cost, programme and lease consequence.</dd>
+          </div>
+          <div class="border-l-2 border-gold pl-5">
+            <dt class="text-navy font-medium">Power: from 100 A to 800 A</dt>
+            <dd class="mt-1 text-midgrey leading-body">An 800 A 480/277 V service with spare capacity, a shared feeder through a long-obsolete fusible switch, and two suites at 100 A and 300 A against a 400 A preference.</dd>
+          </div>
+          <div class="border-l-2 border-gold pl-5">
+            <dt class="text-navy font-medium">HVAC: a purchase or a negotiation</dt>
+            <dd class="mt-1 text-midgrey leading-body">Two rooftop units, a single-zone split near the end of its life, and four-pipe fan coils on the landlord's central plant, where capacity and billing belong to the landlord.</dd>
+          </div>
+        </dl>
+        <div class="mt-8 space-y-4 text-midgrey leading-body">
+          <p>
+            Same specification, same line in the budget, and three answers that only a site visit could give. That is why a rollout needs one survey standard applied the same way at every site: the differences show up side by side before the budget is set, not one at a time during construction. The full write-up is <a href="/insights/what-a-mall-landlord-controls-in-a-fit-out/" class="text-navy font-medium hover:opacity-80 transition-opacity">what a mall landlord controls in a fit-out</a>.
+          </p>
+          <p>
+            See where we have worked on the <a href="/work/locations/" class="text-navy font-medium hover:opacity-80 transition-opacity">projects map</a>, or watch a vacant restaurant walked through in <a href="/before-you-sign/" class="text-navy font-medium hover:opacity-80 transition-opacity">Before You Sign</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who this is for -->
+    <section class="bg-offwhite section-padding">
       <div class="max-w-[900px] mx-auto px-6">
         <h2 class="text-[2rem] font-light text-navy leading-tight">
           Built for programme operators.
@@ -162,7 +204,7 @@ const faqSchema = JSON.stringify({
     </section>
 
     <!-- The Process -->
-    <section class="bg-offwhite section-padding">
+    <section class="bg-white section-padding">
       <div class="max-w-[1200px] mx-auto px-6">
         <h2 class="text-[2rem] font-light text-navy text-center mb-16">The process.</h2>
 
@@ -250,6 +292,16 @@ const faqSchema = JSON.stringify({
         <h2 class="text-[2rem] font-light text-navy mb-12">Frequently asked questions.</h2>
 
         <div class="space-y-8">
+          <details class="group border-b border-border pb-6">
+            <summary class="cursor-pointer text-navy font-medium text-lg flex items-center justify-between">
+              Are you a contractor for multi-location rollouts?
+              <span class="text-gold text-xl transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 text-midgrey leading-body">
+              No. We survey and document the sites; general contractors and fit-out firms build them. For a multi-location rollout, the most useful thing you can give the contractors bidding is the same measured, photographed record of every site, so their prices can be compared like for like and are not padded for unknowns. We also work as the documentation sub-vendor for design-build firms and contractors running programmes for their own clients. See <a href="/insights/how-to-compare-fit-out-firms-multi-site-rollout/" class="text-navy font-medium hover:opacity-80 transition-opacity">how to compare fit-out firms for a multi-site rollout</a>.
+            </p>
+          </details>
+
           <details class="group border-b border-border pb-6">
             <summary class="cursor-pointer text-navy font-medium text-lg flex items-center justify-between">
               How do you maintain consistency across multiple sites?
