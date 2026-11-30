@@ -8,6 +8,7 @@
 import Layout from "../layouts/Layout.astro";
 import EstimatingBand from "./EstimatingBand.astro";
 import { heroSrcset } from "../lib/srcset";
+import YouTubeLite from "./YouTubeLite.astro";
 
 interface Block {
   /** Section heading. Omit for the opening block. */
@@ -22,6 +23,8 @@ interface Block {
   note?: string;
   /** An evidence photograph from a real survey. */
   figure?: { src: string; alt: string; caption: string };
+  /** A YouTube video (click-to-play). vertical = Short. */
+  video?: { id: string; title: string; caption?: string; vertical?: boolean; uploadDate?: string };
 }
 
 interface Props {
@@ -51,6 +54,7 @@ const {
 } = Astro.props;
 
 const url = `https://alturascope.com/insights/${slug}/`;
+const videos = blocks.flatMap((b) => (b.video ? [b.video] : []));
 
 const schema = JSON.stringify({
   "@context": "https://schema.org",
@@ -64,6 +68,15 @@ const schema = JSON.stringify({
   "image": `https://alturascope.com${heroImage}`,
   "mainEntityOfPage": url,
   "isPartOf": { "@type": "Blog", "@id": "https://alturascope.com/insights/" },
+  ...(videos.length ? { "video": videos.map((v) => ({
+    "@type": "VideoObject",
+    "name": v.title,
+    "description": v.caption ? v.caption.replace(/<[^>]+>/g, "") : v.title,
+    "thumbnailUrl": `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+    "uploadDate": v.uploadDate || "2026-11-23",
+    "contentUrl": `https://www.youtube.com/watch?v=${v.id}`,
+    "embedUrl": `https://www.youtube-nocookie.com/embed/${v.id}`,
+  })) } : {}),
 });
 
 const breadcrumbSchema = JSON.stringify({
@@ -172,6 +185,11 @@ const readable = new Date(datePublished).toLocaleDateString(
                   {b.figure.caption}
                 </figcaption>
               </figure>
+            )}
+            {b.video && (
+              <div class="mt-9">
+                <YouTubeLite id={b.video.id} title={b.video.title} vertical={b.video.vertical} caption={b.video.caption} />
+              </div>
             )}
             {b.note && (
               <div class="mt-8 border-l-2 border-gold bg-offwhite py-5 px-7">

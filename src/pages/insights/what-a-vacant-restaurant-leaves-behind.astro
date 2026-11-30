@@ -1,0 +1,122 @@
+---
+import InsightArticle from "../../components/InsightArticle.astro";
+
+const blocks = [
+  {
+    p: [
+      "A former restaurant listed with \"kitchen in place\" is selling you the previous tenant's equipment. The question is what condition it's in and what has already gone. On a recent pre-lease survey of a vacant fast-casual restaurant, the kitchen looked close to ready: hood, counters, sinks, walk-in, restrooms. Four of those items told a different story once someone looked closely.",
+      "None of the four was expensive on its own. Together, they're the difference between a budget built on the building and one built on the listing photos.",
+    ],
+  },
+  {
+    h2: "The water heater that wasn't there",
+    p: [
+      "There was no water heater. It wasn't hidden above the ceiling or in a closet: it had been removed. Earlier site notes had recorded \"no water heater\", and a desk study had read that as hidden rather than absent. The survey settled it.",
+      "The clue was a cut-off vent connector hanging from the ceiling beside the mop sink. Inside, it was black with soot, and soot means combustion. So it had vented a gas-fired heater. No breaker in either panel was labelled for a heater and there was no spare breaker large enough for an electric one, which ruled out the other reading. The 6-inch connector size pointed to a commercial storage heater of roughly 75,000 to 199,000 BTU/h.",
+      "A kitchen can't open without hot water, so this is new work, not a reuse item. But the infrastructure to put it back was all still there: an ample gas service, a capped gas connection on the wall, two dedicated circuits and the original flue route through the roof. Re-serving a gas heater in the same spot is the cheap route, and it avoids a new roof penetration.",
+    ],
+    figure: {
+      src: "/Images/insights/bys-cut-flue.webp",
+      alt: "A cut-off water heater vent connector hanging from a restaurant back-of-house ceiling",
+      caption: "The cut-off vent connector beside the mop sink. Soot inside means it served a gas appliance, and the appliance was gone.",
+    },
+    video: {
+      id: "iDvd9myJXF4",
+      title: "This restaurant kitchen has no hot water. Here's how we knew.",
+      vertical: true,
+    },
+  },
+  {
+    h2: "A hood with no filters",
+    p: [
+      "The fifteen-foot Type I hood had a wet-chemical fire suppression system, but the grease filters were missing. A Type I hood can't be run without them. The suppression system's service tag read August 2024.",
+      "If you need a hood, budget to clean it, re-filter it and have the suppression re-certified before you cook. If you don't, removal isn't only a mechanical decision. Here the grease duct and make-up air duct both left the building and climbed the outside wall above the outdoor seating. That kept grease ductwork out of the offices upstairs, but taking the hood out would leave two large openings to patch on a wall customers look at.",
+      "One more detail: the make-up air unit on the roof turned out to be an evaporative cooler, not a tempered make-up air unit. Read the equipment, not just the labels on the panel schedule.",
+    ],
+    figure: {
+      src: "/Images/insights/bys-hood-no-filters.webp",
+      alt: "The underside of a restaurant Type I hood with the grease filter slots empty",
+      caption: "Empty filter slots under the hood. Physically present isn't the same as ready to cook under.",
+    },
+  },
+  {
+    h2: "Two HVAC systems, two different answers",
+    p: [
+      "\"HVAC included\" covered two separate systems. One was a five-ton system from 2010 and 2011 on R-410A: a reuse candidate, subject to a service check. The other was built around a 1998 fan coil on R-22, paired with an older condenser whose data plate had faded.",
+      "R-22 has been phased out, so plan to replace that system whatever condition it's in. The walk-in cooler's refrigeration units were heavily rusted, so assume those are scrap too.",
+      "The lesson is simple and nearly always skipped: count the units, then read every data plate for the year and the refrigerant.",
+    ],
+    figure: {
+      src: "/Images/insights/bys-walkin-refrigeration.webp",
+      alt: "A heavily rusted walk-in cooler refrigeration unit on a restaurant roof",
+      caption: "Walk-in refrigeration on the roof. Rust at this level means the box may stay, but the refrigeration goes.",
+    },
+  },
+  {
+    h2: "Water and grease live in the lease",
+    p: [
+      "Electricity and gas were metered directly to the unit. Water wasn't: it came off a house meter with no sub-meter, so it's recovered through the service charge. A food or drink operator can use far more water per square foot than a typical shop, so check how the lease splits it, and fit a sub-meter anyway for your own data.",
+      "The grease interceptor was a precast gravity unit under the patio, with its lids in the customer seating area. Three things to get in writing before signing: its size, whether it's shared with neighbours, and who pays to pump it.",
+    ],
+    video: {
+      id: "v71ngB3kYYg",
+      title: "3 things to check in a former restaurant",
+      vertical: true,
+    },
+  },
+  {
+    h2: "A short list for any former restaurant",
+    points: [
+      ["Find the hot water", "if the heater is gone, find where it was and how it vented. Surviving gas, circuits and flue make it cheap to restore."],
+      ["Read the hood's suppression tag and check the filters", "and decide early whether the hood stays, because the duct route decides what removal leaves behind."],
+      ["Read every HVAC data plate", "year and refrigerant. R-22 means replacement."],
+      ["Look at the walk-in's refrigeration, not just the box", "rusted condensing units are rarely worth saving."],
+      ["Check how water is metered", "and how the lease apportions it."],
+      ["Get the interceptor's size, sharing and pumping in writing", "before signature, not at the first blockage."],
+    ],
+  },
+  {
+    p: [
+      "Every one of these answers came from one survey visit and the landlord's records. The full walk-through of this space is <a href=\"/before-you-sign/\" class=\"text-navy font-medium hover:opacity-80 transition-opacity\">Before You Sign, episode 1</a>, with a free 9-point checklist. For the electrical side, see <a href=\"/insights/restaurant-electrical-service-panel-vs-meter/\" class=\"text-navy font-medium hover:opacity-80 transition-opacity\">why the panel isn't the service</a>.",
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: "What should I check when taking over a former restaurant space?",
+    a: "Find the hot water source, check the hood's grease filters and suppression tag, read every HVAC data plate for year and refrigerant, inspect the walk-in refrigeration, confirm how water is metered and apportioned, and get the grease interceptor's size, sharing and pumping responsibility in writing. Check the real electrical service size too, not just the panel.",
+  },
+  {
+    q: "Can I reuse the kitchen hood in a second-generation restaurant?",
+    a: "Often, but not as found. Expect to clean it, fit grease filters and have the fire suppression system inspected and re-certified. Check the make-up air arrangement and where the ducts run, because removing an unwanted hood can leave openings on an exterior wall.",
+  },
+  {
+    q: "Should I reuse an R-22 HVAC unit in a leased restaurant?",
+    a: "Plan to replace it. R-22 has been phased out, which makes servicing increasingly difficult and expensive, so an R-22 system is a replacement item whatever its current condition.",
+  },
+  {
+    q: "How do I know if a vacant restaurant had a gas water heater?",
+    a: "Look for a cut-off flue or vent connector, a capped gas connection, and dedicated circuits near where the heater stood. Soot inside the vent connector shows it served a combustion appliance. If no panel breaker is sized or labelled for an electric heater, gas is the likely answer.",
+  },
+];
+---
+<InsightArticle
+  title="What a Vacant Restaurant Leaves Behind: Hood, Hot Water, HVAC"
+  description="A former restaurant that looked ready to open had no water heater, a hood with no filters and an R-22 system. What to check before you sign the lease."
+  slug="what-a-vacant-restaurant-leaves-behind"
+  h1="What a Vacant Restaurant Leaves Behind: Hood, Hot Water, HVAC and Walk-In"
+  datePublished="2026-11-30"
+  heroImage="/Images/insights/bys-prep-sink.webp"
+  heroAlt="A stainless prep sink in the kitchen of a vacant former restaurant"
+  eyebrow="Insights &middot; Before You Sign"
+  blocks={blocks}
+  faqs={faqs}
+  estimatingLead="A reuse assessment like this turns equipment-included into a priced list: what stays, what is serviced, and what is new work."
+  internalLinks={[
+    { text: "Before You Sign: the video and checklist", href: "/before-you-sign/" },
+    { text: "Restaurant & QSR conditions surveys", href: "/services/qsr-restaurant-survey/" },
+    { text: "Commercial kitchen surveys", href: "/services/commercial-kitchen-survey/" },
+    { text: "The panel isn't the service", href: "/insights/restaurant-electrical-service-panel-vs-meter/" },
+  ]}
+/>

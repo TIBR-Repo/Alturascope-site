@@ -1,0 +1,120 @@
+---
+import InsightArticle from "../../components/InsightArticle.astro";
+
+const blocks = [
+  {
+    p: [
+      "Open the back-of-house electrical panel in a vacant restaurant and the label is often the first number anyone writes down. On a recent pre-lease survey of a former fast-casual restaurant, that label read 400 amps. That's what many restaurant brands specify, so on paper the electrical question was closed.",
+      "It wasn't. The space had 200 amps at most. The difference didn't come from the panel. It came from the utility meter in the exterior switchgear alcove.",
+      "This is the most common way electrical capacity gets misread in second-generation restaurant space, and it's cheap to avoid.",
+    ],
+  },
+  {
+    h2: "The panel is the box, not the supply",
+    p: [
+      "A panelboard's rating tells you how much current its busbars can carry. It doesn't tell you how much current reaches it. That is decided upstream by the service: the switch or breaker feeding the unit, the conductors, and the utility's metering.",
+      "Landlords and previous tenants often fit a bigger panel than the service. Sometimes it's for spare ways, sometimes it's what was in stock, and sometimes it's because a previous fit-out planned an upgrade that never happened. So a 400 A panel on a 200 A service is entirely normal. It just isn't 400 amps.",
+    ],
+    figure: {
+      src: "/Images/insights/bys-panel-b101.webp",
+      alt: "A tenant electrical panel labelled 120/208 V three-phase four-wire in a vacant restaurant",
+      caption: "The tenant panel: right voltage, right phase, 400 A busbars. None of that tells you the size of the service feeding it.",
+    },
+  },
+  {
+    h2: "How the meter gave it away",
+    p: [
+      "The unit's utility meter was a self-contained, Class 200 meter, and there was no current-transformer (CT) cabinet at the meter socket.",
+      "That matters because of how utilities meter larger services. On a self-contained meter, the full load current runs through the meter itself, and a Class 200 meter is built for up to 200 amps. Above that, utilities typically fit current transformers in a separate cabinet and a transformer-rated meter. The utility serving this site applies self-contained metering only where the service does not exceed 200 amps. No CT cabinet, Class 200 meter: the service was 200 A or less.",
+      "Exact thresholds and meter classes vary by utility, and some use higher-rated self-contained meters on certain services. So the meter is evidence, not proof. On this survey the switchgear alcove was on the landlord's lock, so the rating was established from the metering evidence, with the utility's service record available to confirm it.",
+    ],
+    points: [
+      ["Self-contained meter, no CT cabinet", "usually a smaller service. Check the meter class on the faceplate."],
+      ["CT cabinet beside the meter", "a transformer-rated installation, normally a larger service. The CT ratio and the service switch tell you more."],
+      ["The service switch or main breaker", "the most direct reading, if you can get to it. In multi-tenant buildings it's often in a locked landlord room."],
+    ],
+  },
+  {
+    h2: "What made this one a manageable problem",
+    p: [
+      "Half the expected capacity sounds like a deal-breaker. Here it wasn't, for three reasons the survey could show.",
+    ],
+    points: [
+      ["Voltage and phase were already right", "120/208 V, three-phase, four-wire. No transformer to design around and no change of supply type."],
+      ["The building was fed at 1,600 A", "so increasing the unit's service is likely to be work inside the landlord's existing switchgear, not a new utility service application with a utility timescale."],
+      ["The panels needed replacing anyway", "they dated from 1986 with obsolete breakers, so the upgrade and the panel replacement could be one piece of work."],
+    ],
+    note: "<span class=\"text-navy font-medium\">The capacity number is a negotiation point, not just an engineering one.</span> Who pays to upsize a tenant service inside the landlord's switchgear is a lease question, and it's far easier to settle before signature.",
+  },
+  {
+    h2: "The cheapest check: twelve months of demand history",
+    p: [
+      "Before you price anything, ask the utility for twelve months of interval and demand history on the unit's meter. It's usually free to the account holder or the landlord, and it tells you what the last restaurant actually drew with a full cook line running.",
+      "That turns the question from a specification argument (\"the brand standard says 400 A\") into arithmetic. If the previous operator ran a hot line, a dishwasher, a hood exhaust fan and a make-up air unit inside 200 amps, your menu and equipment schedule can be tested against a real peak rather than a nameplate total.",
+    ],
+    video: {
+      id: "tCqfQPzdR5Q",
+      title: "The panel says 400 amps. The service doesn't.",
+      caption: "The same finding in under a minute, from the <a href=\"/before-you-sign/\" class=\"text-navy font-medium\">Before You Sign</a> series.",
+      vertical: true,
+    },
+  },
+  {
+    h2: "What to record on a pre-lease visit",
+    p: [
+      "A useful electrical record of a vacant restaurant is short, and every line of it is visible on site or obtainable from the utility:",
+    ],
+    points: [
+      ["Meter type, class and number", "and whether there's a CT cabinet."],
+      ["Service switch or main breaker rating", "or why it couldn't be read, and who holds the key."],
+      ["Voltage, phase and wiring", "for example 120/208 V three-phase four-wire, or 277/480 V with a step-down transformer."],
+      ["Every panel", "rating, make, age and whether breakers are still obtainable."],
+      ["Circuits left from the last tenant", "what was cut back at strip-out tells you what the space has carried before."],
+      ["The building supply", "because it decides whether an upgrade is a landlord switchgear job or a utility project."],
+    ],
+  },
+  {
+    p: [
+      "None of this needs the power off or a contractor on site. It needs someone to look past the panel label. The full walk-through of this space, including the hood, the missing water heater and the HVAC, is in <a href=\"/before-you-sign/\" class=\"text-navy font-medium hover:opacity-80 transition-opacity\">Before You Sign, episode 1</a>, with a free checklist.",
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: "Does a 400 amp panel mean the restaurant has a 400 amp service?",
+    a: "No. The panel rating is the capacity of its busbars. The service is set upstream by the service switch, the conductors and the utility metering. It is common to find a 400 A panel on a 200 A service in second-generation restaurant space.",
+  },
+  {
+    q: "How can I tell the electrical service size from the meter?",
+    a: "Look at the meter class and whether there is a current-transformer (CT) cabinet. A self-contained Class 200 meter with no CT cabinet normally means a service of 200 amps or less; larger services usually have CT metering. Thresholds vary by utility, so confirm with the service switch rating or the utility's records.",
+  },
+  {
+    q: "How do I find out how much power the previous restaurant used?",
+    a: "Ask the utility for twelve months of interval and demand history on the unit's meter. It shows the real peak demand with the previous cook line running, which you can compare with your own equipment schedule.",
+  },
+  {
+    q: "Who pays to upgrade a tenant's electrical service in a shopping centre?",
+    a: "It depends on the lease. Where the building supply has spare capacity, the upgrade is often work inside the landlord's switchgear, and responsibility for that work should be agreed in writing before signing.",
+  },
+];
+---
+<InsightArticle
+  title="Restaurant Electrical Service: Why the Panel Isn't the Answer"
+  description="A 400 A panel in a vacant restaurant sat on a 200 A service. How the meter gave it away, and the free check to make before you sign the lease."
+  slug="restaurant-electrical-service-panel-vs-meter"
+  h1="The Panel Says 400 Amps. How Big Is the Restaurant's Service Really?"
+  datePublished="2026-11-30"
+  heroImage="/Images/insights/bys-panel-label.webp"
+  heroAlt="The faded rating label inside a 1980s tenant electrical panel in a vacant restaurant"
+  eyebrow="Insights &middot; Before You Sign"
+  blocks={blocks}
+  faqs={faqs}
+  estimatingLead="Once the real service size is known, the upgrade can be priced as a line item instead of carried as a risk."
+  internalLinks={[
+    { text: "Before You Sign: the video and checklist", href: "/before-you-sign/" },
+    { text: "Restaurant & QSR conditions surveys", href: "/services/qsr-restaurant-survey/" },
+    { text: "What a vacant restaurant leaves behind", href: "/insights/what-a-vacant-restaurant-leaves-behind/" },
+    { text: "Second-generation space: what to verify", href: "/insights/second-generation-space-what-to-verify-before-you-sign/" },
+  ]}
+/>

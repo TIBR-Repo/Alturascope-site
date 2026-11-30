@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import EstimatingBand from "../../components/EstimatingBand.astro";
+import YouTubeLite from "../../components/YouTubeLite.astro";
 
 const schema = JSON.stringify({
   "@context": "https://schema.org",
@@ -47,7 +48,7 @@ const faqSchema = JSON.stringify({
     {
       "@type": "Question",
       "name": "How long does a typical QSR site survey take?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A standard quick service restaurant survey takes between two and four hours on site, depending on the size of the location and the scope of documentation required. Larger full-service restaurants or locations with extensive back-of-house infrastructure may take longer. We capture everything in a single visit — digital twin, conditions assessment, equipment schedule, above-ceiling documentation, thermal imaging, and narrated walkthrough — so there is no need for return visits." }
+      "acceptedAnswer": { "@type": "Answer", "text": "A standard quick service restaurant survey takes between two and four hours on site, depending on the size of the location and the scope of documentation required. Larger full-service restaurants or locations with extensive back-of-house infrastructure may take longer. We capture everything in a single visit — digital twin, conditions assessment, equipment schedule, above-ceiling documentation, thermal imaging where specified, and narrated walkthrough — so the whole record comes from one visit." }
     },
     {
       "@type": "Question",
@@ -63,6 +64,11 @@ const faqSchema = JSON.stringify({
       "@type": "Question",
       "name": "How does ScopeWalk work for multi-site restaurant programmes?",
       "acceptedAnswer": { "@type": "Answer", "text": "ScopeWalk is our proprietary delivery platform. For multi-site programmes, it functions as a programme-level portal where every surveyed location is accessible through a single interface. All deliverables — digital twins, conditions reports, equipment schedules, narrated walkthroughs — are structured identically across every location. Your team can compare any two restaurants side by side, filter by status or priority, brief consultants directly from the platform, and track programme progress in real time." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are you a contractor? Who builds out multi-location QSR rollouts?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. AlturaScope surveys and documents the sites; general contractors and fit-out firms build them. Our role is to give every contractor bidding your programme the same measured, photographed record of each location, so their prices can be compared like for like and are not padded for unknowns. When choosing contractors for a multi-location rollout, compare how they price existing conditions, how they handle landlord work, and whether they can mobilise across several states at once." }
     },
     {
       "@type": "Question",
@@ -131,14 +137,54 @@ const faqSchema = JSON.stringify({
             When a programme spans dozens of locations, each surveyed by a different local provider, the problem compounds. Every deliverable arrives in a different format, with different labeling, different levels of detail, and different assumptions about what matters. The design team spends as much time interpreting the information as using it — and gaps are only discovered when the general contractor is already on site.
           </p>
           <p>
-            Return visits to capture missed information cost time and money, and they disrupt restaurant operations for a second time. The result across a programme: change orders, schedule delays, and scope creep that could have been prevented with complete, consistent documentation from the first visit. We wrote in detail about <a href="/insights/qsr-reimage-pre-construction-survey-timelines/" class="text-navy font-medium hover:opacity-80 transition-opacity">how pre-construction surveys cut reimage timelines</a> — it is the single biggest lever most QSR operators are not pulling.
+            Sending someone back for missed information costs time and money, and it disrupts restaurant operations a second time. The result across a programme: change orders, schedule delays, and scope creep that could have been prevented with complete, consistent documentation from the first visit. We wrote in detail about <a href="/insights/qsr-reimage-pre-construction-survey-timelines/" class="text-navy font-medium hover:opacity-80 transition-opacity">how pre-construction surveys cut reimage timelines</a> — it is the single biggest lever most QSR operators are not pulling.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- What We Deliver -->
+    <!-- What we actually find (added Nov 2026: real, anonymised survey findings + video) -->
     <section class="bg-offwhite section-padding">
+      <div class="max-w-[900px] mx-auto px-6">
+        <p class="label text-gold mb-4">From a Real Survey</p>
+        <h2 class="text-[2rem] font-light text-navy leading-tight">
+          What one vacant restaurant was really hiding.
+        </h2>
+        <div class="mt-6 space-y-4 text-midgrey leading-body">
+          <p>
+            A former fast-casual restaurant, about two thousand square feet, with the kitchen, counters and restrooms still in. On a walk-through it looked close to ready. One survey visit and the landlord's records showed this:
+          </p>
+        </div>
+        <dl class="mt-8 space-y-5">
+          <div class="border-l-2 border-gold pl-5">
+            <dt class="text-navy font-medium">A 400 A panel on a 200 A service</dt>
+            <dd class="mt-1 text-midgrey leading-body">The meter type gave it away. The building was fed at 1,600 A, so an upgrade looked like landlord switchgear work rather than a utility application. <a href="/insights/restaurant-electrical-service-panel-vs-meter/" class="text-navy font-medium hover:opacity-80 transition-opacity">How we read it &rarr;</a></dd>
+          </div>
+          <div class="border-l-2 border-gold pl-5">
+            <dt class="text-navy font-medium">No water heater</dt>
+            <dd class="mt-1 text-midgrey leading-body">Removed, with only a sooty cut-off flue left. Gas, circuits and the roof flue route survived, so restoring it was cheap, but it had to be in the budget.</dd>
+          </div>
+          <div class="border-l-2 border-gold pl-5">
+            <dt class="text-navy font-medium">A hood with no grease filters</dt>
+            <dd class="mt-1 text-midgrey leading-body">Clean, re-filter and re-certify before cooking. The make-up air unit turned out to be an evaporative cooler. <a href="/insights/what-a-vacant-restaurant-leaves-behind/" class="text-navy font-medium hover:opacity-80 transition-opacity">What else was left behind &rarr;</a></dd>
+          </div>
+          <div class="border-l-2 border-gold pl-5">
+            <dt class="text-navy font-medium">One HVAC system worth keeping, one on R-22</dt>
+            <dd class="mt-1 text-midgrey leading-body">A 2010&ndash;11 R-410A system was a reuse candidate. A 1998 fan coil on R-22 was a replacement, whatever its condition.</dd>
+          </div>
+          <div class="border-l-2 border-gold pl-5">
+            <dt class="text-navy font-medium">A structural column inside the walk-in</dt>
+            <dd class="mt-1 text-midgrey leading-body">Easy to miss on a demolition drawing, where the walk-in is just a rectangle. <a href="/insights/column-in-the-walk-in-what-floor-plans-miss/" class="text-navy font-medium hover:opacity-80 transition-opacity">What else to design around &rarr;</a></dd>
+          </div>
+        </dl>
+        <div class="mt-10">
+          <YouTubeLite id="kQM8MBMfW4M" poster="/Images/insights/bys-hood-no-filters-1024w.webp" title="Former Restaurant Space for Lease: What You Actually Inherit" caption="The full walk-through, from our <a href='/before-you-sign/' class='text-navy font-medium'>Before You Sign</a> series, with a free 9-point checklist. The location is not identified." />
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Deliver -->
+    <section class="bg-offwhite section-padding border-t border-border">
       <div class="max-w-[900px] mx-auto px-6">
         <p class="label text-gold mb-4">The Deliverable</p>
         <h2 class="text-[2rem] font-light text-navy leading-tight">
@@ -155,7 +201,7 @@ const faqSchema = JSON.stringify({
           <h3 class="text-[1.35rem] font-medium text-navy">Navigable Digital Twin</h3>
           <div class="mt-4 space-y-4 text-midgrey leading-body">
             <p>
-              A Matterport-based 3D model of the entire restaurant — front-of-house, back-of-house, kitchen line, storage, exterior where relevant. The digital twin lets every member of the project team explore the space remotely: the architect reviewing the dining room layout, the MEP engineer tracing ductwork, the kitchen consultant assessing equipment positions, the franchise owner reviewing the scope. Measurements can be taken directly in the model. No return visits to verify a dimension.
+              A Matterport-based 3D model of the entire restaurant — front-of-house, back-of-house, kitchen line, storage, exterior where relevant. The digital twin lets every member of the project team explore the space remotely: the architect reviewing the dining room layout, the MEP engineer tracing ductwork, the kitchen consultant assessing equipment positions, the franchise owner reviewing the scope. Measurements can be taken directly in the model. Dimensions are checked in the model, not on another trip to site.
             </p>
           </div>
         </div>
@@ -194,7 +240,7 @@ const faqSchema = JSON.stringify({
               In a restaurant environment, what is above the ceiling drives the scope. HVAC supply and return routing, grease duct runs, electrical conduit, fire suppression mains, exhaust fan connections — these are the systems that determine whether a remodel is straightforward or complex, and they are invisible from below.
             </p>
             <p>
-              We document above-ceiling conditions using FLIR thermal imaging for non-invasive identification of active services, pole-mounted 360&deg; capture through ceiling access points, and targeted borescope inspection where access is limited. All findings are integrated into the conditions report and referenced in the digital twin.
+              We document above-ceiling conditions using pole-mounted 360&deg; capture through ceiling access points, FLIR thermal imaging where specified for non-invasive identification of active services, and targeted borescope inspection where access is limited. All findings are integrated into the conditions report and referenced in the digital twin.
             </p>
           </div>
         </div>
@@ -243,7 +289,7 @@ const faqSchema = JSON.stringify({
             Surveying an operating QSR location requires coordination, not just equipment. We schedule visits during early morning or off-peak hours to avoid disrupting service. Where overnight access is available, we use it. The goal is to capture everything the programme needs without affecting the restaurant's operations or its customers.
           </p>
           <p>
-            Our single-visit methodology means we arrive once and capture everything — equipment, conditions, above-ceiling infrastructure, thermal imaging, and the narrated walkthrough — in one visit. A typical QSR survey takes two to four hours depending on the size and scope of the location. There is no second visit to "pick up what we missed."
+            Our single-visit methodology means we arrive once and capture everything — equipment, conditions, above-ceiling infrastructure, thermal imaging where specified, and the narrated walkthrough — in one visit. A typical QSR survey takes two to four hours depending on the size and scope of the location. Nothing is left to pick up later.
           </p>
           <p>
             All deliverables are returned within five business days of the site visit, structured and accessible through your ScopeWalk portal. For programmes requiring faster turnaround, expedited delivery is available by arrangement.
@@ -321,7 +367,7 @@ const faqSchema = JSON.stringify({
               <span class="text-gold text-xl transition-transform group-open:rotate-45">+</span>
             </summary>
             <p class="mt-4 text-midgrey leading-body">
-              A standard quick service restaurant survey takes between two and four hours on site, depending on the size of the location and the scope of documentation required. Larger full-service restaurants or locations with extensive back-of-house infrastructure may take longer. We capture everything in a single visit — digital twin, conditions assessment, equipment schedule, above-ceiling documentation, thermal imaging, and narrated walkthrough — so there is no need for return visits.
+              A standard quick service restaurant survey takes between two and four hours on site, depending on the size of the location and the scope of documentation required. Larger full-service restaurants or locations with extensive back-of-house infrastructure may take longer. We capture everything in a single visit — digital twin, conditions assessment, equipment schedule, above-ceiling documentation, thermal imaging where specified, and narrated walkthrough — so the whole record comes from one visit.
             </p>
           </details>
 
@@ -352,6 +398,16 @@ const faqSchema = JSON.stringify({
             </summary>
             <p class="mt-4 text-midgrey leading-body">
               ScopeWalk is our proprietary delivery platform. For multi-site programmes, it functions as a programme-level portal where every surveyed location is accessible through a single interface. All deliverables — digital twins, conditions reports, equipment schedules, narrated walkthroughs — are structured identically across every location. Your team can compare any two restaurants side by side, filter by status or priority, brief consultants directly from the platform, and track programme progress in real time.
+            </p>
+          </details>
+
+          <details class="group border-b border-border pb-6">
+            <summary class="cursor-pointer text-navy font-medium text-lg flex items-center justify-between">
+              Are you a contractor? Who builds out multi-location QSR rollouts?
+              <span class="text-gold text-xl transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 text-midgrey leading-body">
+              No. AlturaScope surveys and documents the sites; general contractors and fit-out firms build them. Our role is to give every contractor bidding your programme the same measured, photographed record of each location, so their prices can be compared like for like and are not padded for unknowns. When choosing contractors for a multi-location rollout, compare how they price existing conditions, how they handle landlord work, and whether they can mobilise across several states at once. We set out what to look for in <a href="/insights/how-to-compare-fit-out-firms-multi-site-rollout/" class="text-navy font-medium hover:opacity-80 transition-opacity">how to compare fit-out firms for a multi-site rollout</a>.
             </p>
           </details>
 
