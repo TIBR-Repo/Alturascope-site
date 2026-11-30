@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import FeaturedProjects from "../components/FeaturedProjects.astro";
 import HeroSlides from "../components/HeroSlides.astro";
+import YouTubeLite from "../components/YouTubeLite.astro";
 
 const professionalServiceSchema = {
   "@type": "ProfessionalService",
@@ -147,6 +148,24 @@ const schema = JSON.stringify({
             </p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Before You Sign video (added 30 Nov 2026) -->
+    <section class="bg-white section-padding">
+      <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-14 items-center">
+        <div>
+          <p class="label text-gold mb-4">Video &middot; Before You Sign</p>
+          <h2 class="text-[1.8rem] md:text-[2.2rem] font-light text-navy leading-tight">A vacant restaurant that looked ready to open.</h2>
+          <p class="mt-5 text-midgrey leading-body">
+            A 400&nbsp;A panel on a 200&nbsp;A service. No water heater. A hood with no filters. A column inside the walk-in. Eight and a half minutes on what the next tenant really inherits, from one of our site surveys.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-4">
+            <a href="/before-you-sign/" class="btn-primary">Watch and get the checklist</a>
+            <a href="https://www.youtube.com/@Alturascope" target="_blank" rel="noopener" class="btn-secondary">Our YouTube channel</a>
+          </div>
+        </div>
+        <YouTubeLite id="kQM8MBMfW4M" title="Former Restaurant Space for Lease: What You Actually Inherit" poster="/Images/insights/bys-hood-no-filters-1024w.webp" />
       </div>
     </section>
 
