@@ -29,6 +29,29 @@ const shorts = [
   { id: "v71ngB3kYYg", title: "3 things to check in a former restaurant", href: "/insights/what-a-vacant-restaurant-leaves-behind/" },
 ];
 
+const ep2 = {
+  id: "Mhry0gFrhIo",
+  title: "What's Above the Ceiling? 4 Commercial Spaces and What They Mean for a Tenant",
+  description:
+    "We look above the ceilings of four commercial spaces with a 360 camera and the surveyor's photos: a deep concrete void holding a previous tenant's five heat pumps, a steel-joist roof with six to eight feet of plenum, a shallow timber void with a ceiling below a ceiling, and a new shell with no ceiling at all. It ends with a 6-point checklist.",
+  duration: "PT6M20S",
+};
+
+const ep2Shorts = [
+  { id: "nPKUOdLk5XQ", title: "Five heat pumps, hidden above the ceiling" },
+  { id: "AElWOTp5clc", title: "Lift the ceiling panel and find another ceiling" },
+  { id: "V3ObifVd4eA", title: "No ceiling at all: what that means for a tenant" },
+];
+
+const ep2Checks: [string, string][] = [
+  ["Height to the structure", "Measure to the structure and to the lowest beam, not just to the tiles."],
+  ["What's already up there", "Find out whether it stays, whether it works, and whether it's yours."],
+  ["What passes through that isn't yours", "Map the building's pipes, meters and supplies that cross the space."],
+  ["Service access", "Make sure every piece of equipment can be reached for service."],
+  ["The sprinkler supply", "Ask whether you can use the supply, and who moves the heads."],
+  ["The roof structure", "If you're adding rooftop equipment, get the roof structure checked before you commit."],
+];
+
 const checks: [string, string][] = [
   ["Electrical service, not just the panel", "Check the meter type and ask the utility for twelve months of demand history. A 400 A panel can sit on a 200 A service."],
   ["Find the hot water", "If the water heater is gone, find where it was and how it vented. Gas, circuits and a flue route left in place make it cheap to restore."],
@@ -60,6 +83,25 @@ const schema = JSON.stringify({
       "contentUrl": `https://www.youtube.com/watch?v=${episode.id}`,
       "embedUrl": `https://www.youtube-nocookie.com/embed/${episode.id}`,
     },
+    {
+      "@type": "VideoObject",
+      "name": ep2.title,
+      "description": ep2.description,
+      "thumbnailUrl": `https://i.ytimg.com/vi/${ep2.id}/hqdefault.jpg`,
+      "uploadDate": "2026-11-30",
+      "duration": ep2.duration,
+      "contentUrl": `https://www.youtube.com/watch?v=${ep2.id}`,
+      "embedUrl": `https://www.youtube-nocookie.com/embed/${ep2.id}`,
+    },
+    ...ep2Shorts.map((s) => ({
+      "@type": "VideoObject",
+      "name": s.title,
+      "description": `${s.title}. A short from the Before You Sign series.`,
+      "thumbnailUrl": `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`,
+      "uploadDate": "2026-11-30",
+      "contentUrl": `https://www.youtube.com/shorts/${s.id}`,
+      "embedUrl": `https://www.youtube-nocookie.com/embed/${s.id}`,
+    })),
     ...shorts.map((s) => ({
       "@type": "VideoObject",
       "name": s.title,
@@ -113,6 +155,41 @@ const breadcrumbSchema = JSON.stringify({
 
     <section class="bg-white section-padding">
       <div class="max-w-[900px] mx-auto px-6">
+        <p class="label text-gold mb-4">Episode 2 &middot; New</p>
+        <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">What's above the ceiling?</h2>
+        <div class="mt-6 space-y-4 text-midgrey leading-body">
+          <p>
+            A lot of what decides the cost of a fit-out is hidden above the ceiling tiles. We look above the ceilings of four commercial spaces: a deep concrete void holding a previous tenant's five heat pumps, a steel-joist roof with six to eight feet of plenum, a shallow timber void with a ceiling below a ceiling, and a new shell with no ceiling at all. Then we explain what each one means for the next tenant.
+          </p>
+        </div>
+        <div class="mt-10">
+          <YouTubeLite id={ep2.id} title={ep2.title} caption="The locations are not identified. Findings come from Alturascope site surveys and the records behind them." />
+        </div>
+        <h3 class="mt-12 text-navy font-medium text-[1.25rem]">6 checks above the ceiling before you sign</h3>
+        <ol class="mt-6 space-y-5">
+          {ep2Checks.map(([h, t], i) => (
+            <li class="flex gap-5">
+              <span class="flex-none w-9 h-9 rounded-full border border-gold text-navy font-medium flex items-center justify-center">{i + 1}</span>
+              <div>
+                <p class="text-navy font-medium">{h}</p>
+                <p class="mt-1 text-midgrey leading-body">{t}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-12 grid grid-cols-3 gap-4 md:gap-6">
+          {ep2Shorts.map((s) => (
+            <div>
+              <YouTubeLite id={s.id} title={s.title} vertical={true} />
+              <p class="mt-3 text-[0.85rem] text-navy font-medium leading-snug">{s.title}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-offwhite section-padding border-t border-border">
+      <div class="max-w-[900px] mx-auto px-6">
         <p class="label text-gold mb-4">Episode 1</p>
         <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">A former restaurant that looks ready to open.</h2>
         <div class="mt-6 space-y-4 text-midgrey leading-body">
@@ -126,10 +203,10 @@ const breadcrumbSchema = JSON.stringify({
       </div>
     </section>
 
-    <section id="checklist" class="bg-offwhite section-padding">
+    <section id="checklist" class="bg-white section-padding">
       <div class="max-w-[900px] mx-auto px-6">
         <p class="label text-gold mb-4">The checklist</p>
-        <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">9 checks before you lease a second-generation restaurant space.</h2>
+        <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">Episode 1 checklist: 9 checks before you lease a second-generation restaurant space.</h2>
         <p class="mt-6 text-midgrey leading-body">A space that looks ready to open can still hide the costs that decide the deal. Ask these before you sign.</p>
         <ol class="mt-10 space-y-6">
           {checks.map(([h, t], i) => (
@@ -149,7 +226,7 @@ const breadcrumbSchema = JSON.stringify({
       </div>
     </section>
 
-    <section class="bg-white section-padding">
+    <section class="bg-offwhite section-padding">
       <div class="max-w-[1100px] mx-auto px-6">
         <p class="label text-gold mb-4">Shorts</p>
         <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">One finding, under a minute.</h2>
@@ -165,7 +242,7 @@ const breadcrumbSchema = JSON.stringify({
       </div>
     </section>
 
-    <section class="bg-offwhite section-padding">
+    <section class="bg-white section-padding">
       <div class="max-w-[900px] mx-auto px-6">
         <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">The detail behind the video.</h2>
         <ul class="mt-8 space-y-3">
