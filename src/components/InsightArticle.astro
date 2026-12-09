@@ -73,7 +73,7 @@ const schema = JSON.stringify({
     "name": v.title,
     "description": v.caption ? v.caption.replace(/<[^>]+>/g, "") : v.title,
     "thumbnailUrl": `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
-    "uploadDate": v.uploadDate || "2026-11-23",
+    "uploadDate": ((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T09:00:00-05:00` : d)(v.uploadDate || "2026-11-23"),
     "contentUrl": `https://www.youtube.com/watch?v=${v.id}`,
     "embedUrl": `https://www.youtube-nocookie.com/embed/${v.id}`,
   })) } : {}),
