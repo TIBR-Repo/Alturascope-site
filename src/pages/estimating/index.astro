@@ -148,7 +148,7 @@ const faqSchema = JSON.stringify({
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-4">
           <a href="#send-a-package" class="btn-primary">Send Us a Live Package</a>
-          <a href="/estimating/basis-of-estimate/" class="btn-secondary-light">See What&rsquo;s On Every Pack</a>
+          <a href="/estimating/sample-quote-pack/" class="btn-secondary-light">See the 11-Page Sample</a>
         </div>
       </div>
     </section>
@@ -157,11 +157,14 @@ const faqSchema = JSON.stringify({
     <nav class="sticky top-[84px] z-40 bg-white/95 backdrop-blur border-b border-border" aria-label="On this page">
       <div class="max-w-[1200px] mx-auto px-6">
         <ul class="flex items-center gap-6 md:gap-9 overflow-x-auto whitespace-nowrap py-3.5 -mb-px list-none m-0">
-          <li><a href="#what-you-get" class="subnav-link text-[0.82rem] font-medium tracking-nav text-midgrey hover:text-navy transition-colors">What you get</a></li>
-          <li><a href="#the-audit" class="subnav-link text-[0.82rem] font-medium tracking-nav text-midgrey hover:text-navy transition-colors">The audit</a></li>
-          <li><a href="#how-it-works" class="subnav-link text-[0.82rem] font-medium tracking-nav text-midgrey hover:text-navy transition-colors">How it works</a></li>
+          <!-- Phones get three short links that fit; the full set from md up (Astra review, Dec 2026) -->
+          <li class="md:hidden"><a href="#sample-pack" class="subnav-link text-[0.82rem] font-medium tracking-nav text-midgrey hover:text-navy transition-colors">Sample</a></li>
+          <li class="hidden md:list-item"><a href="#what-you-get" class="subnav-link text-[0.82rem] font-medium tracking-nav text-midgrey hover:text-navy transition-colors">What you get</a></li>
+          <li class="hidden md:list-item"><a href="#the-audit" class="subnav-link text-[0.82rem] font-medium tracking-nav text-midgrey hover:text-navy transition-colors">The audit</a></li>
+          <li class="hidden md:list-item"><a href="#how-it-works" class="subnav-link text-[0.82rem] font-medium tracking-nav text-midgrey hover:text-navy transition-colors">How it works</a></li>
           <li><a href="#pricing" class="subnav-link text-[0.82rem] font-medium tracking-nav text-midgrey hover:text-navy transition-colors">Pricing</a></li>
-          <li><a href="#faq" class="subnav-link text-[0.82rem] font-medium tracking-nav text-midgrey hover:text-navy transition-colors">Questions</a></li>
+          <li class="hidden md:list-item"><a href="#faq" class="subnav-link text-[0.82rem] font-medium tracking-nav text-midgrey hover:text-navy transition-colors">Questions</a></li>
+          <li class="md:hidden ml-auto"><a href="#send-a-package" class="text-[0.82rem] font-medium tracking-nav text-navy border-b-2 border-gold pb-0.5">Send brief</a></li>
           <li class="ml-auto pl-6 hidden md:block"><a href="#send-a-package" class="text-[0.82rem] font-medium tracking-nav text-navy border-b-2 border-gold pb-0.5">Send a bid package</a></li>
         </ul>
       </div>
@@ -197,7 +200,8 @@ const faqSchema = JSON.stringify({
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center">
           <div>
             <p class="text-[2.4rem] font-light text-navy">33</p>
-            <p class="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-midgrey mt-1">Years Construction &amp; Estimating</p>
+            <p class="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-midgrey mt-1">Years Combined Construction &amp; Estimating</p>
+            <p class="text-[0.72rem] text-midgrey/80 mt-1">18 in construction + 15 in estimating</p>
           </div>
           <div>
             <p class="text-[2.4rem] font-light text-navy">2 Days</p>
@@ -216,7 +220,7 @@ const faqSchema = JSON.stringify({
     </section>
 
     <!-- See the pack -->
-    <section class="bg-white section-padding">
+    <section id="sample-pack" class="scroll-mt-[150px] bg-white section-padding">
       <div class="max-w-[1100px] mx-auto px-6">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>

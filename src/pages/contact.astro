@@ -19,7 +19,8 @@ const schema = JSON.stringify({
   schema={schema}
   fullWidth={true}
 >
-  <section class="bg-white section-padding">
+  <!-- Phone: top padding clears the 81px fixed header plus 24px, so the heading isn't cut (Astra review, Dec 2026) -->
+  <section class="bg-white section-padding pt-[105px] md:pt-[104px]">
     <div class="max-w-[640px] mx-auto px-6">
       <h1 class="text-[2.4rem] md:text-[3rem] font-light text-navy leading-tight">
         Tell us about the project.
@@ -28,7 +29,14 @@ const schema = JSON.stringify({
         Share the address or location, the approximate size of the space, and what you're trying to decide. We'll come back within one business day with a clear scope recommendation and an all-in quote — travel included.
       </p>
 
-      <form class="mt-12 space-y-6" method="POST" action="https://api.web3forms.com/submit">
+      <div class="mt-8 border-l-2 border-gold bg-offwhite py-4 px-5">
+        <p class="text-midgrey leading-body text-[0.92rem]">
+          <span class="text-navy font-medium">Need a bid priced?</span> Use the <a href="/estimating/#send-a-package" class="text-navy font-medium border-b border-gold hover:opacity-80 transition-opacity">estimating brief form</a>. It asks for the return date and the documents, so we can give you a straight answer the same day.
+          <span class="block mt-2"><span class="text-navy font-medium">UK project?</span> <a href="/uk/estimating/#send-a-tender" class="text-navy font-medium border-b border-gold hover:opacity-80 transition-opacity">Use the UK form</a>.</span>
+        </p>
+      </div>
+
+      <form class="mt-10 space-y-6" method="POST" action="https://api.web3forms.com/submit">
         <input type="hidden" name="access_key" value="8c6ab3a1-43b4-4110-8b1b-4a8bb804b90c" />
         <input type="hidden" name="subject" value="New project enquiry from Alturascope.com" />
         <input type="hidden" name="from_name" value="Alturascope Website" />
@@ -75,18 +83,12 @@ const schema = JSON.stringify({
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
         </div>
 
-        <button type="submit" class="btn-primary">Send</button>
+        <button type="submit" class="btn-primary">Request a survey quote</button>
       </form>
 
       <p class="mt-10 text-[0.85rem] text-midgrey">
         We operate across all 50 US states, every Canadian province, and the United Kingdom. Travel costs are included in all project pricing.
       </p>
-
-      <div class="mt-8 border-l-2 border-gold bg-offwhite py-5 px-6">
-        <p class="text-midgrey leading-body text-[0.95rem]">
-          <span class="text-navy font-medium">Sending us a bid package to price?</span> Use the <a href="/estimating/#send-a-package" class="text-navy font-medium hover:opacity-80 transition-opacity">estimating brief form</a> instead &mdash; it asks for the return date and the documents, which is what we need to give you a straight answer the same day. Working in Britain? <a href="/uk/estimating/#send-a-tender" class="text-navy font-medium hover:opacity-80 transition-opacity">Use the UK form</a>.
-        </p>
-      </div>
 
       <div class="mt-10 flex flex-wrap gap-6 text-sm">
         <a href="/" class="text-navy font-medium hover:opacity-80 transition-opacity">Home &rarr;</a>

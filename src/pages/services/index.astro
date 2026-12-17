@@ -23,7 +23,7 @@ const schema = JSON.stringify({
   <div data-hero-page>
 
     <!-- Hero -->
-    <section class="relative h-[60vh] min-h-[400px] flex items-center justify-center">
+    <section class="relative md:h-[60vh] md:min-h-[460px] flex items-center justify-center">
       <!-- REPLACE: Dark atmospheric commercial or industrial interior, different from homepage hero. -->
       <div class="absolute inset-0 bg-navy">
         <img
@@ -40,8 +40,41 @@ const schema = JSON.stringify({
         />
         <div class="absolute inset-0 bg-[rgba(11,31,58,0.72)]"></div>
       </div>
-      <div class="relative z-10 text-center px-6">
-        <h1 class="text-[2.4rem] md:text-[3.2rem] font-light text-offwhite leading-tight">Surveys that answer what the building will cost you.</h1>
+      <div class="relative z-10 text-center px-6 pt-32 pb-16 md:pt-16 md:pb-0 max-w-[860px] mx-auto">
+        <h1 class="text-[2.1rem] md:text-[3.2rem] font-light text-offwhite leading-tight">See what&rsquo;s in the space before you commit.</h1>
+        <p class="mt-5 text-offwhite/75 leading-body max-w-[620px] mx-auto">Site surveys that answer what the building will cost you, delivered in the same format for every site.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a href="/work/sample-project/" class="btn-primary">View a Sample Survey</a>
+          <a href="/contact/" class="btn-secondary-light">Request a survey quote</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What you get: three pieces of a real handover (Astra review, Dec 2026) -->
+    <section class="bg-white section-padding border-b border-border">
+      <div class="max-w-[1200px] mx-auto px-6">
+        <p class="label text-gold mb-4">What you get</p>
+        <h2 class="text-[2rem] font-light text-navy leading-tight max-w-[30ch]">Three pieces of a real handover, and the question each one answers.</h2>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            { img: "drawings", q: "Will our layout fit?", t: "Measured drawings", b: "Plans, ceiling plans and elevations drawn from the site measurements, in PDF and CAD, where the scope includes drawings.", alt: "Measured drawings list from a sample survey, with PDF and DXF downloads" },
+            { img: "photos", q: "What equipment is here?", t: "Photos filed by system", b: "Every photo sorted under electrical, HVAC, plumbing, life safety and the rest, with the nameplates read and recorded.", alt: "Survey photos grouped by building system in the sample portal" },
+            { img: "openitems", q: "What still needs confirming?", t: "Open items, and who can answer them", b: "Anything the visit could not settle on the day, with the person who can answer it: landlord, engineer or architect.", alt: "Open items from a sample survey, each with who can answer it" },
+          ].map((c) => (
+            <a href="/work/sample-project/" class="group block">
+              <div class="rounded-md overflow-hidden border border-border shadow-sm group-hover:shadow-md transition-shadow bg-white">
+                <img src={`/Images/sample/${c.img}-800.webp`} srcset={`/Images/sample/${c.img}-800.webp 800w, /Images/sample/${c.img}-1600.webp 1600w`} sizes="(min-width: 768px) 380px, 100vw" width="800" height="352" alt={c.alt} loading="lazy" decoding="async" class="w-full h-auto block" />
+              </div>
+              <p class="mt-5 text-gold text-[0.8rem] font-medium tracking-[0.08em] uppercase">{c.q}</p>
+              <h3 class="mt-1 text-navy font-medium text-[1.15rem]">{c.t}</h3>
+              <p class="mt-2 text-midgrey text-[0.92rem] leading-relaxed">{c.b}</p>
+            </a>
+          ))}
+        </div>
+        <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href="/work/sample-project/" class="btn-primary">Open the sample survey</a>
+          <a href="/estimating/" class="text-navy font-medium border-b border-gold pb-0.5 hover:opacity-80 transition-opacity">Need a priced estimate? See the Estimating Desk &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -89,74 +122,74 @@ const schema = JSON.stringify({
         </a>
 
         <!-- Sector Cards -->
-        <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <a href="/services/qsr-restaurant-survey/" class="group block bg-white rounded p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
+        <div class="mt-16 grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+          <a href="/services/qsr-restaurant-survey/" class="group block bg-white rounded p-4 md:p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
             <p class="label text-gold text-[0.65rem] mb-3">QSR &amp; RESTAURANT</p>
-            <h3 class="text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Restaurant Remodel &amp; Reimage Programmes</h3>
-            <p class="mt-3 text-midgrey text-[0.85rem] leading-relaxed">Kitchen equipment schedules, above-ceiling MEP documentation, and conditions reports — consistent across every location in the programme.</p>
+            <h3 class="text-[0.98rem] md:text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Restaurant Remodel &amp; Reimage Programmes</h3>
+            <p class="hidden sm:block mt-3 text-midgrey text-[0.85rem] leading-relaxed">Kitchen equipment schedules, above-ceiling MEP documentation, and conditions reports — consistent across every location in the programme.</p>
             <span class="inline-block mt-4 text-navy text-sm font-medium">Learn more &rarr;</span>
           </a>
 
-          <a href="/services/aba-autism-clinic-documentation/" class="group block bg-white rounded p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
+          <a href="/services/aba-autism-clinic-documentation/" class="group block bg-white rounded p-4 md:p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
             <p class="label text-gold text-[0.65rem] mb-3">ABA &amp; AUTISM THERAPY</p>
-            <h3 class="text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">ABA Clinic Documentation</h3>
-            <p class="mt-3 text-midgrey text-[0.85rem] leading-relaxed">Hundreds of clinics documented. Sensory rooms, acoustic separation, elopement prevention, ceiling heights, and everything PE-backed platforms need.</p>
+            <h3 class="text-[0.98rem] md:text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">ABA Clinic Documentation</h3>
+            <p class="hidden sm:block mt-3 text-midgrey text-[0.85rem] leading-relaxed">Hundreds of clinics documented. Sensory rooms, acoustic separation, elopement prevention, ceiling heights, and everything PE-backed platforms need.</p>
             <span class="inline-block mt-4 text-navy text-sm font-medium">Learn more &rarr;</span>
           </a>
 
-          <a href="/services/retail-rollout-documentation/" class="group block bg-white rounded p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
+          <a href="/services/retail-rollout-documentation/" class="group block bg-white rounded p-4 md:p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
             <p class="label text-gold text-[0.65rem] mb-3">RETAIL &amp; FRANCHISE</p>
-            <h3 class="text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Retail Rebrand &amp; Refresh Programmes</h3>
-            <p class="mt-3 text-midgrey text-[0.85rem] leading-relaxed">Prototype adaptation across dozens of locations. Equipment schedules, storefront conditions, and above-ceiling documentation at every site.</p>
+            <h3 class="text-[0.98rem] md:text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Retail Rebrand &amp; Refresh Programmes</h3>
+            <p class="hidden sm:block mt-3 text-midgrey text-[0.85rem] leading-relaxed">Prototype adaptation across dozens of locations. Equipment schedules, storefront conditions, and above-ceiling documentation at every site.</p>
             <span class="inline-block mt-4 text-navy text-sm font-medium">Learn more &rarr;</span>
           </a>
 
-          <a href="/services/healthcare-facility-survey/" class="group block bg-white rounded p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
+          <a href="/services/healthcare-facility-survey/" class="group block bg-white rounded p-4 md:p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
             <p class="label text-gold text-[0.65rem] mb-3">HEALTHCARE</p>
-            <h3 class="text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Healthcare Network Programmes</h3>
-            <p class="mt-3 text-midgrey text-[0.85rem] leading-relaxed">Dental, urgent care, veterinary, and medical office documentation. Clinical equipment, MEP density, and compliance-relevant conditions.</p>
+            <h3 class="text-[0.98rem] md:text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Healthcare Network Programmes</h3>
+            <p class="hidden sm:block mt-3 text-midgrey text-[0.85rem] leading-relaxed">Dental, urgent care, veterinary, and medical office documentation. Clinical equipment, MEP density, and compliance-relevant conditions.</p>
             <span class="inline-block mt-4 text-navy text-sm font-medium">Learn more &rarr;</span>
           </a>
 
-          <a href="/services/veterinary-clinic-survey/" class="group block bg-white rounded p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
+          <a href="/services/veterinary-clinic-survey/" class="group block bg-white rounded p-4 md:p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
             <p class="label text-gold text-[0.65rem] mb-3">VETERINARY</p>
-            <h3 class="text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Veterinary Practice Surveys</h3>
-            <p class="mt-3 text-midgrey text-[0.85rem] leading-relaxed">Imaging shielding, kennel drainage, isolation ventilation and the electrical capacity to run it &mdash; across acquired practices nobody ever documented.</p>
+            <h3 class="text-[0.98rem] md:text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Veterinary Practice Surveys</h3>
+            <p class="hidden sm:block mt-3 text-midgrey text-[0.85rem] leading-relaxed">Imaging shielding, kennel drainage, isolation ventilation and the electrical capacity to run it &mdash; across acquired practices nobody ever documented.</p>
             <span class="inline-block mt-4 text-navy text-sm font-medium">Learn more &rarr;</span>
           </a>
 
-          <a href="/services/dental-practice-survey/" class="group block bg-white rounded p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
+          <a href="/services/dental-practice-survey/" class="group block bg-white rounded p-4 md:p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
             <p class="label text-gold text-[0.65rem] mb-3">DENTAL &amp; DSO</p>
-            <h3 class="text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Dental Practice Surveys</h3>
-            <p class="mt-3 text-midgrey text-[0.85rem] leading-relaxed">Chair services, compressed air and vacuum, panel capacity and what is really in the slab &mdash; before the operatory count is fixed.</p>
+            <h3 class="text-[0.98rem] md:text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Dental Practice Surveys</h3>
+            <p class="hidden sm:block mt-3 text-midgrey text-[0.85rem] leading-relaxed">Chair services, compressed air and vacuum, panel capacity and what is really in the slab &mdash; before the operatory count is fixed.</p>
             <span class="inline-block mt-4 text-navy text-sm font-medium">Learn more &rarr;</span>
           </a>
 
-          <a href="/services/medical-aesthetics-clinic-survey/" class="group block bg-white rounded p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
+          <a href="/services/medical-aesthetics-clinic-survey/" class="group block bg-white rounded p-4 md:p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
             <p class="label text-gold text-[0.65rem] mb-3">MED SPA &amp; AESTHETICS</p>
-            <h3 class="text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Med Spa &amp; Aesthetics Clinics</h3>
-            <p class="mt-3 text-midgrey text-[0.85rem] leading-relaxed">Device power, treatment-room plumbing, plume extraction and laser-safe layout &mdash; tested against the unit before the lease is signed.</p>
+            <h3 class="text-[0.98rem] md:text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Med Spa &amp; Aesthetics Clinics</h3>
+            <p class="hidden sm:block mt-3 text-midgrey text-[0.85rem] leading-relaxed">Device power, treatment-room plumbing, plume extraction and laser-safe layout &mdash; tested against the unit before the lease is signed.</p>
             <span class="inline-block mt-4 text-navy text-sm font-medium">Learn more &rarr;</span>
           </a>
 
-          <a href="/services/behavioral-health-clinic-survey/" class="group block bg-white rounded p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
+          <a href="/services/behavioral-health-clinic-survey/" class="group block bg-white rounded p-4 md:p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
             <p class="label text-gold text-[0.65rem] mb-3">BEHAVIORAL HEALTH</p>
-            <h3 class="text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Behavioral Health &amp; Treatment Clinics</h3>
-            <p class="mt-3 text-midgrey text-[0.85rem] leading-relaxed">Ligature risk in the existing fabric, observation sightlines, acoustic confidentiality and separated circulation.</p>
+            <h3 class="text-[0.98rem] md:text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Behavioral Health &amp; Treatment Clinics</h3>
+            <p class="hidden sm:block mt-3 text-midgrey text-[0.85rem] leading-relaxed">Ligature risk in the existing fabric, observation sightlines, acoustic confidentiality and separated circulation.</p>
             <span class="inline-block mt-4 text-navy text-sm font-medium">Learn more &rarr;</span>
           </a>
 
-          <a href="/services/fitness-studio-survey/" class="group block bg-white rounded p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
+          <a href="/services/fitness-studio-survey/" class="group block bg-white rounded p-4 md:p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
             <p class="label text-gold text-[0.65rem] mb-3">FITNESS &amp; STUDIO</p>
-            <h3 class="text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Fitness &amp; Boutique Studios</h3>
-            <p class="mt-3 text-midgrey text-[0.85rem] leading-relaxed">Floor loading, impact noise to the tenancy below, and clear height measured under the services rather than to the slab.</p>
+            <h3 class="text-[0.98rem] md:text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Fitness &amp; Boutique Studios</h3>
+            <p class="hidden sm:block mt-3 text-midgrey text-[0.85rem] leading-relaxed">Floor loading, impact noise to the tenancy below, and clear height measured under the services rather than to the slab.</p>
             <span class="inline-block mt-4 text-navy text-sm font-medium">Learn more &rarr;</span>
           </a>
 
-          <a href="/services/cannabis-facility-documentation/" class="group block bg-white rounded p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
+          <a href="/services/cannabis-facility-documentation/" class="group block bg-white rounded p-4 md:p-8 border border-border transition-all duration-300 hover:border-gold hover:shadow-md">
             <p class="label text-gold text-[0.65rem] mb-3">CANNABIS</p>
-            <h3 class="text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Dispensary &amp; Cultivation Surveys</h3>
-            <p class="mt-3 text-midgrey text-[0.85rem] leading-relaxed">Electrical capacity, dehumidification, odour discharge and limited-access separation &mdash; before the licence clock starts.</p>
+            <h3 class="text-[0.98rem] md:text-[1.1rem] font-medium text-navy leading-snug group-hover:opacity-80 transition-opacity">Dispensary &amp; Cultivation Surveys</h3>
+            <p class="hidden sm:block mt-3 text-midgrey text-[0.85rem] leading-relaxed">Electrical capacity, dehumidification, odour discharge and limited-access separation &mdash; before the licence clock starts.</p>
             <span class="inline-block mt-4 text-navy text-sm font-medium">Learn more &rarr;</span>
           </a>
         </div>

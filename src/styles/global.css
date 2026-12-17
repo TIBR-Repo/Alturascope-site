@@ -120,6 +120,11 @@
 .project-filter { white-space: nowrap; flex-shrink: 0; }
 .filter-row { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .filter-row::-webkit-scrollbar { display: none; }
+/* Phones: chips wrap (Astra review, Dec 2026), so keep them compact enough to pair up */
+@media (max-width: 639px) {
+  .project-filter { font-size: 0.78rem; padding: 0.4rem 0.65rem; }
+  .project-filter span { font-size: 0.72rem; }
+}
 
 /* Projects page: state dropdown, styled to sit with the filter chips */
 .state-filter {
