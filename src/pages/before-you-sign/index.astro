@@ -139,12 +139,12 @@ const breadcrumbSchema = JSON.stringify({
 >
   <div data-hero-page>
 
-    <section class="relative h-[45vh] max-h-[430px] min-h-[290px] flex items-center justify-center">
+    <section class="relative md:h-[52vh] md:max-h-[520px] md:min-h-[440px] flex items-center justify-center">
       <div class="absolute inset-0 bg-navy">
         <img src={hero} srcset={heroSrcset(hero)} sizes="100vw" alt="The underside of an inherited restaurant kitchen hood with its grease filters missing" class="w-full h-full object-cover opacity-30" loading="eager" fetchpriority="high" decoding="async" />
         <div class="absolute inset-0 bg-[rgba(11,31,58,0.80)]"></div>
       </div>
-      <div class="relative z-10 text-center px-6 max-w-[820px] mx-auto">
+      <div class="relative z-10 text-center px-6 pt-32 pb-14 md:pt-24 md:pb-6 max-w-[820px] mx-auto">
         <p class="label text-gold mb-4">Video series &middot; Pre-lease</p>
         <h1 class="text-[1.9rem] md:text-[2.8rem] font-light text-offwhite leading-tight">Before You Sign</h1>
         <p class="mt-5 text-offwhite/70 leading-body max-w-[640px] mx-auto">
@@ -200,13 +200,13 @@ const breadcrumbSchema = JSON.stringify({
           <YouTubeLite id={episode.id} poster="/Images/insights/bys-hood-no-filters-1024w.webp" title={episode.title} caption="The location is not identified. Findings come from one survey visit and the landlord's records." />
         </div>
         <p class="mt-8 text-midgrey leading-body">
-          That is exactly why second-generation restaurant space is tempting, and exactly why it catches people out. In eight and a half minutes we walk through the electrical service, the kitchen exhaust, the hot water, the grease interceptor, the heating and cooling, the structure and the restrooms.
+          Second-generation restaurant space is tempting for exactly that reason, and that is why it catches people out. In eight and a half minutes we walk through the electrical service, the kitchen exhaust, the hot water, the grease interceptor, the heating and cooling, the structure and the restrooms.
         </p>
         <p class="mt-6"><a href="#checklist" class="text-navy font-medium border-b border-gold pb-0.5 hover:opacity-80 transition-opacity">The 9-point checklist for this episode &darr;</a></p>
       </div>
     </section>
 
-    <section id="checklist" class="bg-white section-padding">
+    <section id="checklist" class="bg-white section-padding scroll-mt-24">
       <div class="max-w-[900px] mx-auto px-6">
         <p class="label text-gold mb-4">The checklist</p>
         <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">Episode 1 checklist: 9 checks before you lease a second-generation restaurant space.</h2>
