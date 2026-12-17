@@ -39,6 +39,7 @@ const rank = (slug) => (lead.indexOf(slug) === -1 ? 999 : lead.indexOf(slug));
 const ordered = [...locations].sort((a, b) => rank(a.slug) - rank(b.slug));
 
 const storySlugs = new Set(stories.map((s) => s.slug));
+const storyH1 = Object.fromEntries(stories.map((s) => [s.slug, s.h1]));
 
 const schema = JSON.stringify({
   "@context": "https://schema.org",
@@ -118,7 +119,9 @@ const breadcrumbSchema = JSON.stringify({
     </div>
   </section>
 
-  <section class="bg-offwhite py-14 md:py-20 border-b border-border">
+  <!-- Phones: projects and filters first, map after (Astra review, Dec 2026). Desktop keeps the map first. -->
+  <div class="flex flex-col">
+  <section class="order-2 lg:order-1 bg-offwhite py-14 md:py-20 border-b border-border">
     <div class="max-w-[1200px] mx-auto px-6 grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-14 items-center">
       <div>
         <p class="label mb-4">Where we&rsquo;ve worked</p>
@@ -139,29 +142,36 @@ const breadcrumbSchema = JSON.stringify({
     </div>
   </section>
 
-  <section class="bg-white section-padding" id="projects">
+  <section class="order-1 lg:order-2 bg-white section-padding" id="projects">
     <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
       <div class="flex flex-wrap items-end justify-between gap-6 mb-8">
         <div>
           <p class="label mb-4">Locations</p>
           <h2 class="text-[1.8rem] md:text-[2.1rem] font-light text-navy leading-tight">
-            A selection of the sites we&rsquo;ve surveyed.
+            Selected projects from 500+ surveys.
           </h2>
         </div>
       </div>
 
-      <div class="filter-row flex flex-nowrap md:flex-wrap gap-2 mb-3 -mx-6 px-6 md:mx-0 md:px-0 overflow-x-auto" role="group" aria-label="Filter projects by type">
+      <div class="filter-row flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter projects by type">
         <button type="button" class="project-filter is-on" data-filter="all">All projects</button>
         {sectors.map((sec) => (
           <button type="button" class="project-filter" data-filter={sec.key}>{sec.label} <span>{countFor(sec.key)}</span></button>
         ))}
       </div>
-      <div class="mb-8 md:mb-10">
+      <div class="mb-8 md:mb-10 flex flex-wrap items-center gap-x-5 gap-y-3">
         <label for="state-filter" class="sr-only">Filter projects by state</label>
         <select id="state-filter" class="state-filter">
           <option value="all">All states</option>
           {states.map((st) => <option value={st.code}>{st.name}</option>)}
         </select>
+        <label class="inline-flex items-center gap-2 text-[0.9rem] text-navy cursor-pointer select-none">
+          <input type="checkbox" id="stories-only" class="accent-[#c9a84c] w-4 h-4" /> Site stories only
+        </label>
+        <button type="button" id="clear-filters" class="text-[0.9rem] text-navy font-medium border-b border-gold pb-0.5 hover:opacity-80 transition-opacity" hidden>Clear filters</button>
+      </div>
+      <div id="no-results" class="mb-10 border-l-2 border-gold bg-offwhite py-5 px-6 text-midgrey leading-relaxed" hidden>
+        We haven&rsquo;t published a project for this combination yet. <button type="button" class="text-navy font-medium border-b border-gold hover:opacity-80" data-reset="type">See every project in this state</button> or <button type="button" class="text-navy font-medium border-b border-gold hover:opacity-80" data-reset="all">clear the filters</button>.
       </div>
 
       <ul class="grid grid-cols-2 lg:grid-cols-3 gap-x-3 sm:gap-x-6 gap-y-6 sm:gap-y-10 list-none p-0 m-0">
@@ -183,6 +193,9 @@ const breadcrumbSchema = JSON.stringify({
               </div>
               <h3 class="mt-2.5 sm:mt-4 text-navy font-medium leading-snug text-[0.85rem] sm:text-base">{loc.label}</h3>
               <p class="sm:hidden mt-0.5 text-midgrey text-[0.75rem] leading-snug">{loc.kind}</p>
+              {story && storyH1[loc.slug] && (
+                <p class="mt-1.5 text-midgrey text-[0.75rem] sm:text-[0.88rem] leading-snug line-clamp-3">{storyH1[loc.slug]}</p>
+              )}
               {story && (
                 <p class="mt-1.5 text-navy text-[0.75rem] sm:text-[0.85rem] font-medium">
                   <span class="border-b border-gold pb-0.5">Read the site story &rarr;</span>
@@ -191,7 +204,7 @@ const breadcrumbSchema = JSON.stringify({
             </>
           );
           return (
-            <li id={`site-${loc.slug}`} class="project-card scroll-mt-28" data-sectors={(loc.sectors || []).join(" ")} data-state={loc.state}>
+            <li id={`site-${loc.slug}`} class="project-card scroll-mt-28" data-sectors={(loc.sectors || []).join(" ")} data-state={loc.state} data-story={story ? "1" : "0"}>
               {story ? <a href={`/work/locations/${loc.slug}/`} class="group block">{card}</a> : <div class="group">{card}</div>}
             </li>
           );
@@ -202,6 +215,7 @@ const breadcrumbSchema = JSON.stringify({
       </div>
     </div>
   </section>
+  </div>
 
   <section class="bg-white section-padding">
     <div class="max-w-[1100px] mx-auto px-6">
@@ -289,18 +303,24 @@ const breadcrumbSchema = JSON.stringify({
     const pins = document.querySelectorAll<SVGAElement>(".map-pin");
     const more = document.getElementById("show-more");
     const stateSel = document.getElementById("state-filter") as HTMLSelectElement | null;
+    const storiesBox = document.getElementById("stories-only") as HTMLInputElement | null;
+    const clearBtn = document.getElementById("clear-filters");
+    const empty = document.getElementById("no-results");
     let current = "all";
     let state = "all";
+    let storiesOnly = false;
     let expanded = false;
     const matches = (el: HTMLElement | SVGElement, key: string) => {
       const d = (el as HTMLElement).dataset;
       const okSector = key === "all" || (d.sectors || "").split(" ").includes(key);
       const okState = state === "all" || d.state === state;
-      return okSector && okState;
+      // Map pins carry no story flag, so they ignore this filter.
+      const okStory = !storiesOnly || d.story === undefined || d.story === "1";
+      return okSector && okState && okStory;
     };
     const apply = (key: string) => {
       current = key;
-      const filtered = key !== "all" || state !== "all";
+      const filtered = key !== "all" || state !== "all" || storiesOnly;
       let n = 0;
       cards.forEach((c) => {
         const on = matches(c, key);
@@ -310,10 +330,20 @@ const breadcrumbSchema = JSON.stringify({
       pins.forEach((p) => p.classList.toggle("is-dim", !matches(p, key)));
       buttons.forEach((b) => b.classList.toggle("is-on", b.dataset.filter === key));
       if (more) more.style.display = expanded || filtered || n <= LIMIT ? "none" : "";
+      if (empty) empty.hidden = n > 0;
+      if (clearBtn) clearBtn.hidden = !filtered;
+    };
+    const reset = (what: string) => {
+      storiesOnly = false; if (storiesBox) storiesBox.checked = false;
+      if (what === "all") { state = "all"; if (stateSel) stateSel.value = "all"; }
+      apply("all");
     };
     buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter || "all")));
     stateSel?.addEventListener("change", () => { state = stateSel.value; apply(current); });
     more?.addEventListener("click", () => { expanded = true; apply(current); });
+    storiesBox?.addEventListener("change", () => { storiesOnly = storiesBox.checked; apply(current); });
+    clearBtn?.addEventListener("click", () => reset("all"));
+    empty?.querySelectorAll<HTMLButtonElement>("[data-reset]").forEach((b) => b.addEventListener("click", () => reset(b.dataset.reset || "all")));
     // A link to #site-<slug> (map pin, homepage tile) must land on a visible card.
     const reveal = () => {
       const id = decodeURIComponent(location.hash.slice(1));

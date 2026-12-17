@@ -78,7 +78,7 @@ const schema = JSON.stringify({
       "name": episode.title,
       "description": episode.description,
       "thumbnailUrl": `https://i.ytimg.com/vi/${episode.id}/hqdefault.jpg`,
-      "uploadDate": "2026-11-23",
+      "uploadDate": "2026-11-23T09:00:00-05:00",
       "duration": episode.duration,
       "contentUrl": `https://www.youtube.com/watch?v=${episode.id}`,
       "embedUrl": `https://www.youtube-nocookie.com/embed/${episode.id}`,
@@ -88,7 +88,7 @@ const schema = JSON.stringify({
       "name": ep2.title,
       "description": ep2.description,
       "thumbnailUrl": `https://i.ytimg.com/vi/${ep2.id}/hqdefault.jpg`,
-      "uploadDate": "2026-11-30",
+      "uploadDate": "2026-11-30T09:00:00-05:00",
       "duration": ep2.duration,
       "contentUrl": `https://www.youtube.com/watch?v=${ep2.id}`,
       "embedUrl": `https://www.youtube-nocookie.com/embed/${ep2.id}`,
@@ -98,7 +98,7 @@ const schema = JSON.stringify({
       "name": s.title,
       "description": `${s.title}. A short from the Before You Sign series.`,
       "thumbnailUrl": `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`,
-      "uploadDate": "2026-11-30",
+      "uploadDate": "2026-11-30T09:00:00-05:00",
       "contentUrl": `https://www.youtube.com/shorts/${s.id}`,
       "embedUrl": `https://www.youtube-nocookie.com/embed/${s.id}`,
     })),
@@ -107,7 +107,7 @@ const schema = JSON.stringify({
       "name": s.title,
       "description": `${s.title.replace(/[.!?]?$/, ".")} A short from the Before You Sign series.`,
       "thumbnailUrl": `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`,
-      "uploadDate": "2026-11-23",
+      "uploadDate": "2026-11-23T09:00:00-05:00",
       "contentUrl": `https://www.youtube.com/shorts/${s.id}`,
       "embedUrl": `https://www.youtube-nocookie.com/embed/${s.id}`,
     })),
@@ -139,32 +139,35 @@ const breadcrumbSchema = JSON.stringify({
 >
   <div data-hero-page>
 
-    <section class="relative h-[45vh] max-h-[430px] min-h-[290px] flex items-center justify-center">
+    <section class="relative md:h-[52vh] md:max-h-[520px] md:min-h-[440px] flex items-center justify-center">
       <div class="absolute inset-0 bg-navy">
         <img src={hero} srcset={heroSrcset(hero)} sizes="100vw" alt="The underside of an inherited restaurant kitchen hood with its grease filters missing" class="w-full h-full object-cover opacity-30" loading="eager" fetchpriority="high" decoding="async" />
         <div class="absolute inset-0 bg-[rgba(11,31,58,0.80)]"></div>
       </div>
-      <div class="relative z-10 text-center px-6 max-w-[820px] mx-auto">
+      <div class="relative z-10 text-center px-6 pt-32 pb-14 md:pt-24 md:pb-6 max-w-[820px] mx-auto">
         <p class="label text-gold mb-4">Video series &middot; Pre-lease</p>
         <h1 class="text-[1.9rem] md:text-[2.8rem] font-light text-offwhite leading-tight">Before You Sign</h1>
         <p class="mt-5 text-offwhite/70 leading-body max-w-[640px] mx-auto">
           Walk-throughs of real vacant commercial spaces, showing what the next tenant actually inherits. Every finding comes from an Alturascope site survey.
         </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a href="#episode-2" class="btn-primary">Watch the ceiling survey</a>
+          <a href={pdf} class="btn-secondary-light" download>Get the restaurant checklist</a>
+        </div>
       </div>
     </section>
 
-    <section class="bg-white section-padding">
+    <section id="episode-2" class="bg-white section-padding scroll-mt-24">
       <div class="max-w-[900px] mx-auto px-6">
         <p class="label text-gold mb-4">Episode 2 &middot; New</p>
         <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">What's above the ceiling?</h2>
-        <div class="mt-6 space-y-4 text-midgrey leading-body">
-          <p>
-            A lot of what decides the cost of a fit-out is hidden above the ceiling tiles. We look above the ceilings of four commercial spaces: a deep concrete void holding a previous tenant's five heat pumps, a steel-joist roof with six to eight feet of plenum, a shallow timber void with a ceiling below a ceiling, and a new shell with no ceiling at all. Then we explain what each one means for the next tenant.
-          </p>
-        </div>
-        <div class="mt-10">
+        <p class="mt-4 text-midgrey leading-body">A lot of what decides the cost of a fit-out is hidden above the ceiling tiles. We look above four of them.</p>
+        <div class="mt-8">
           <YouTubeLite id={ep2.id} title={ep2.title} caption="The locations are not identified. Findings come from Alturascope site surveys and the records behind them." />
         </div>
+        <p class="mt-8 text-midgrey leading-body">
+          A deep concrete void holding a previous tenant's five heat pumps, a steel-joist roof with six to eight feet of plenum, a shallow timber void with a ceiling below a ceiling, and a new shell with no ceiling at all. Then we explain what each one means for the next tenant.
+        </p>
         <h3 class="mt-12 text-navy font-medium text-[1.25rem]">6 checks above the ceiling before you sign</h3>
         <ol class="mt-6 space-y-5">
           {ep2Checks.map(([h, t], i) => (
@@ -188,22 +191,22 @@ const breadcrumbSchema = JSON.stringify({
       </div>
     </section>
 
-    <section class="bg-offwhite section-padding border-t border-border">
+    <section id="episode-1" class="bg-offwhite section-padding border-t border-border scroll-mt-24">
       <div class="max-w-[900px] mx-auto px-6">
         <p class="label text-gold mb-4">Episode 1</p>
         <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">A former restaurant that looks ready to open.</h2>
-        <div class="mt-6 space-y-4 text-midgrey leading-body">
-          <p>
-            About two thousand square feet, empty and available, with the kitchen, counters and restrooms still in. That is exactly why second-generation restaurant space is tempting, and exactly why it catches people out. In eight and a half minutes we walk through the electrical service, the kitchen exhaust, the hot water, the grease interceptor, the heating and cooling, the structure and the restrooms.
-          </p>
-        </div>
-        <div class="mt-10">
+        <p class="mt-4 text-midgrey leading-body">About two thousand square feet, with the kitchen, counters and restrooms still in. Here is what the next tenant would really inherit.</p>
+        <div class="mt-8">
           <YouTubeLite id={episode.id} poster="/Images/insights/bys-hood-no-filters-1024w.webp" title={episode.title} caption="The location is not identified. Findings come from one survey visit and the landlord's records." />
         </div>
+        <p class="mt-8 text-midgrey leading-body">
+          Second-generation restaurant space is tempting for exactly that reason, and that is why it catches people out. In eight and a half minutes we walk through the electrical service, the kitchen exhaust, the hot water, the grease interceptor, the heating and cooling, the structure and the restrooms.
+        </p>
+        <p class="mt-6"><a href="#checklist" class="text-navy font-medium border-b border-gold pb-0.5 hover:opacity-80 transition-opacity">The 9-point checklist for this episode &darr;</a></p>
       </div>
     </section>
 
-    <section id="checklist" class="bg-white section-padding">
+    <section id="checklist" class="bg-white section-padding scroll-mt-24">
       <div class="max-w-[900px] mx-auto px-6">
         <p class="label text-gold mb-4">The checklist</p>
         <h2 class="text-[1.7rem] md:text-[2rem] font-light text-navy leading-tight">Episode 1 checklist: 9 checks before you lease a second-generation restaurant space.</h2>
