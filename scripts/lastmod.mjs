@@ -8,7 +8,7 @@
 // nothing and the committed lastmod.json is used as-is - run `npm run lastmod`
 // locally before committing content changes.
 import { execSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const sh = (c) => execSync(c, { encoding: 'utf8' });
 if (sh('git rev-parse --is-shallow-repository').trim() === 'true') {
@@ -33,7 +33,7 @@ for (const line of sh('git status --porcelain -- src/pages src/data').split('\n'
 const out = {};
 for (const [file, d] of Object.entries(latest)) {
   const m = file.match(/^src\/pages\/(.+)\.astro$/);
-  if (!m || m[1].includes('[')) continue;
+  if (!m || m[1].includes('[') || !existsSync(file)) continue; // a deleted page must not overwrite its replacement's date
   const path = '/' + m[1].replace(/(^|\/)index$/, '').replace(/\/?$/, '/');
   out[path === '//' ? '/' : path] = d;
 }
